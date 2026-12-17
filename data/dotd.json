@@ -1,29 +1,29 @@
 {
- "updated": "2026-12-16",
+ "updated": "2026-12-17",
  "marketplace": "eBay",
- "name": "FLAGG",
- "alt": "Cooper Flagg 2025-26 Topps Chrome Update Rookie #151 Raw",
- "sub": "2025-26 Topps Chrome Update Rookie #151 · Raw",
+ "name": "CALEB WILLIAMS",
+ "alt": "Caleb Williams 2024 Panini Prizm Rookie #301 PSA 10",
+ "sub": "2024 Panini Prizm Rookie #301 · PSA 10",
  "stats": [
   {
    "label": "ASKING PRICE",
-   "value": "$10",
+   "value": "$363",
    "red": true
   },
   {
-   "label": "PSA 10 SOLD",
-   "value": "$298",
+   "label": "MEDIAN SOLD",
+   "value": "$407",
    "red": false
   },
   {
-   "label": "UPSIDE",
-   "value": "7x",
+   "label": "BELOW MEDIAN",
+   "value": "11%",
    "red": true
   }
  ],
- "sales": "Raw copies $8–$20 this week · Grades aren't guaranteed.",
- "checked": "Checked December 16 · Upside assumes about $30 grading. Price and availability may change.",
- "link": "https://www.ebay.com/itm/287795779668?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5339278725&customid=site-dotd&toolid=10001&mkevt=1",
- "image": "https://i.ebayimg.com/images/g/ZB8AAeSwhVNrHcrx/s-l500.jpg",
+ "sales": "Last 12 sales $324–$534 · Buy It Now.",
+ "checked": "Checked December 17 · Price and availability may change.",
+ "link": "https://www.ebay.com/itm/257900944552?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5339278725&customid=site-dotd&toolid=10001&mkevt=1",
+ "image": "https://i.ebayimg.com/images/g/7xgAAeSwekRpkztv/s-l500.jpg",
  "cta": "View the deal on eBay"
 }
