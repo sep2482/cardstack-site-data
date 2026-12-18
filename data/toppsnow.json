@@ -1,9 +1,9 @@
 {
- "checked": "Friday, December 18 at 8:45 AM ET",
+ "checked": "Friday, December 18 at 2:10 PM ET",
  "sections": [
   {
    "title": "$11.99: Chance at an autograph",
-   "note": "Each order gets the base card, with a chance at numbered parallels or an autograph (Messi's card adds an auto-relic chase). Any extra card replaces the base card, and autos aren't guaranteed.",
+   "note": "Each order gets the base card, with a chance at numbered parallels or an autograph. Any extra card replaces the base card, and autos aren't guaranteed.",
    "groups": [
     {
      "heading": "",
@@ -12,21 +12,6 @@
        "name": "Kimi Antonelli - 2026 Formula 1 Topps NOW, Card 87. Available until Monday, Dec 21.",
        "url": "https://www.topps.com/products/kimi-antonelli-2026-formula-1-r-topps-now-r-card-87",
        "why": "Antonelli collects the 2026 FIA Formula 1 Drivers’ Championship trophy. A world champion card with a chance at his autograph."
-      },
-      {
-       "name": "Lionel Messi - 2026 MLS Topps NOW, Card 127. Ends today around 2:15 PM ET.",
-       "url": "https://www.topps.com/products/lionel-messi-2026-mls-topps-now-r-card-127",
-       "why": "A third straight MLS MVP award. This one carries a chance at an autographed relic."
-      },
-      {
-       "name": "Caleb Holt - 2026-27 Bowman U NOW Basketball, Card 39. Ends today around 12:30 PM ET.",
-       "url": "https://www.topps.com/products/caleb-holt-2026-27-bowman-u-now-r-basketball-card-39",
-       "why": "40 points, a new Arizona freshman single-game record."
-      },
-      {
-       "name": "Braden Smith - 2026-27 Bowman U NOW Basketball, Card 38. Ends today around 12:30 PM ET.",
-       "url": "https://www.topps.com/products/braden-smith-2026-27-bowman-u-now-r-basketball-card-38",
-       "why": "The Purdue legend returns home to Mackey Arena."
       }
      ]
     }
@@ -37,12 +22,12 @@
    "note": "Base card with a chance at numbered parallels (/50 down to a 1/1). Buying in bulk lowers the price per card.",
    "groups": [
     {
-     "heading": "NBA, ends today around 1:15 PM ET",
+     "heading": "NFL, available until Monday, Dec 21",
      "cards": [
       {
-       "name": "Stephon Castle - 2026-27 NBA Topps NOW, Card 144",
-       "url": "https://www.topps.com/products/stephon-castle-2026-27-nba-topps-now-r-card-144",
-       "why": "The second-fastest player in Spurs history to reach 1,000 assists."
+       "name": "Christian McCaffrey / Marshall Faulk - 2026-27 NFL Topps NOW, Card 176",
+       "url": "https://www.topps.com/products/christian-mccaffrey-marshall-faulk-2026-27-nfl-topps-now-r-card-176",
+       "why": ""
       }
      ]
     },
@@ -53,6 +38,21 @@
        "name": "Luka Dončić - 2026-27 NBA Topps NOW, Card 145",
        "url": "https://www.topps.com/products/luka-doncic-2026-27-nba-topps-now-r-card-145",
        "why": "A 31-point first quarter breaks a Lakers scoring record."
+      }
+     ]
+    },
+    {
+     "heading": "NBA, available until Sunday, Dec 20",
+     "cards": [
+      {
+       "name": "Cooper Flagg - 2026-27 NBA Topps NOW, Card 146",
+       "url": "https://www.topps.com/products/cooper-flagg-2026-27-nba-topps-now-r-card-146",
+       "why": ""
+      },
+      {
+       "name": "Tyrese Maxey - 2026-27 NBA Topps NOW, Card 147",
+       "url": "https://www.topps.com/products/tyrese-maxey-2026-27-nba-topps-now-r-card-147",
+       "why": ""
       }
      ]
     },
@@ -143,21 +143,6 @@
        "name": "Fisnik Asllani - 2026-27 UEL Topps NOW, Card 16",
        "url": "https://www.topps.com/products/fisnik-asllani-2026-27-uel-topps-now-r-card-16",
        "why": "A hat-trick in a 4-1 win."
-      }
-     ]
-    },
-    {
-     "heading": "Bowman U (college), ends today around 12:30 PM ET",
-     "cards": [
-      {
-       "name": "Colben Landrew - 2026-27 Bowman U NOW Basketball, Card 40",
-       "url": "https://www.topps.com/products/colben-landrew-2026-27-bowman-u-now-r-basketball-card-40",
-       "why": "The UConn freshman's breakout game upsets No. 5 Kansas."
-      },
-      {
-       "name": "McKenna Woliczko - 2026-27 Bowman U NOW Basketball, Card 42",
-       "url": "https://www.topps.com/products/mckenna-woliczko-2026-27-bowman-u-now-r-basketball-card-42",
-       "why": "14 points and 12 rebounds for Iowa, her first NCAA double-double."
       }
      ]
     }
