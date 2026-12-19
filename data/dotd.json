@@ -1,29 +1,29 @@
 {
- "updated": "2026-12-18",
+ "updated": "2026-12-19",
  "marketplace": "eBay",
- "name": "JOE BURROW",
- "alt": "Joe Burrow 2020 Panini Prizm Rookie #307 PSA 10",
- "sub": "2020 Panini Prizm Rookie #307 · PSA 10",
+ "name": "DOCTOR DOOM",
+ "alt": "Doctor Doom 1990 Impel Marvel Universe #60 PSA 9",
+ "sub": "1990 Marvel Universe #60 · PSA 9",
  "stats": [
   {
    "label": "ASKING PRICE",
-   "value": "$156",
+   "value": "$166",
    "red": true
   },
   {
    "label": "MEDIAN SOLD",
-   "value": "$172.50",
+   "value": "$181",
    "red": false
   },
   {
    "label": "BELOW MEDIAN",
-   "value": "9.6%",
+   "value": "8.3%",
    "red": true
   }
  ],
- "sales": "Last 12 sales $136–$191 · Buy It Now or Best Offer.",
- "checked": "Checked December 18 · Price and availability may change.",
- "link": "https://www.ebay.com/itm/407436245195?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5339278725&customid=site-dotd&toolid=10001&mkevt=1",
- "image": "https://i.ebayimg.com/images/g/9ycAAeSwPvVrIeX6/s-l500.jpg",
+ "sales": "Last 11 sales $131–$260 · Buy It Now.",
+ "checked": "Checked December 19 · Price and availability may change.",
+ "link": "https://www.ebay.com/itm/128254579105?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5339278725&customid=site-dotd&toolid=10001&mkevt=1",
+ "image": "https://i.ebayimg.com/images/g/lpUAAeSwxaxrIorP/s-l500.jpg",
  "cta": "View the deal on eBay"
 }
