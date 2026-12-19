@@ -1,19 +1,19 @@
 {
- "active": true,
  "updated": "2026-12-19",
  "expires": "2026-12-25",
- "marketplace": "Fanatics",
- "tag": "FANATICS DEAL",
- "name": "FANATICS E-GIFT CARDS",
- "sub": "The last-minute gift for any sports fan",
- "points": [
-  "Arrives by email, so shipping cutoffs don't matter",
-  "Works on jerseys, gear and collectibles for every team",
-  "NFL, NBA, MLB, MLS, F1, Premier League, La Liga, Bundesliga and more"
+ "tag": "Fanatics Holiday Deals",
+ "headline": "Last-minute gift: Fanatics e-gift cards",
+ "sub": "Arrives by email, so shipping cutoffs don't matter. Works on jerseys, gear and collectibles for every team.",
+ "code": "",
+ "buttons": [
+  {"label": "Shop Fanatics gift cards →", "link": "https://fanatics.93n6tx.net/c/8433242/4195466/9663?u=https%3A%2F%2Fwww.fanatics.com%2Fgift-cards%2Fgc-1&subId1=site&subId2=giftcards"},
+  {"label": "Holiday Doorbusters", "link": "https://fanatics.93n6tx.net/PzPkQe", "outline": true}
  ],
- "note": "Affiliate link; we may earn a commission at no cost to you.",
- "link": "https://fanatics.93n6tx.net/c/8433242/4195466/9663?u=https%3A%2F%2Fwww.fanatics.com%2Fgift-cards%2Fgc-1&subId1=site&subId2=giftcards",
- "image": "https://raw.githubusercontent.com/sep2482/cardstack-site-data/main/social/fanatics-giftcards-20261218.jpg",
- "alt": "The Card Stack graphic: Fanatics e-gift cards arrive by email",
- "cta": "Shop Fanatics gift cards"
+ "note": "Affiliate links: we may earn a commission at no extra cost to you. Prices and codes change fast; check at checkout.",
+ "fallback": {
+  "tag": "Fanatics Deals",
+  "headline": "Shop today's deals at Fanatics",
+  "sub": "Jerseys, gear and collectibles for every team.",
+  "buttons": [{"label": "Shop Fanatics →", "link": "https://fanatics.93n6tx.net/PzPkQe"}]
+ }
 }
