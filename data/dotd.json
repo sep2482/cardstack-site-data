@@ -1,29 +1,17 @@
 {
- "updated": "2026-12-19",
+ "updated": "2026-12-20",
  "marketplace": "eBay",
- "name": "DOCTOR DOOM",
- "alt": "Doctor Doom 1990 Impel Marvel Universe #60 PSA 9",
- "sub": "1990 Marvel Universe #60 · PSA 9",
+ "name": "JAYSON TATUM",
+ "alt": "Jayson Tatum 2017-18 Panini Prizm Rookie #16 PSA 10",
+ "sub": "2017-18 Prizm Rookie #16 · PSA 10",
  "stats": [
-  {
-   "label": "ASKING PRICE",
-   "value": "$166",
-   "red": true
-  },
-  {
-   "label": "MEDIAN SOLD",
-   "value": "$181",
-   "red": false
-  },
-  {
-   "label": "BELOW MEDIAN",
-   "value": "8.3%",
-   "red": true
-  }
+  {"label": "ASKING PRICE", "value": "$116", "red": true},
+  {"label": "MEDIAN SOLD", "value": "$126", "red": false},
+  {"label": "BELOW MEDIAN", "value": "8.2%", "red": true}
  ],
- "sales": "Last 11 sales $131–$260 · Buy It Now.",
- "checked": "Checked December 19 · Price and availability may change.",
- "link": "https://www.ebay.com/itm/128254579105?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5339278725&customid=site-dotd&toolid=10001&mkevt=1",
- "image": "https://i.ebayimg.com/images/g/lpUAAeSwxaxrIorP/s-l500.jpg",
+ "sales": "Last 12 sales $103–$157 · Buy It Now.",
+ "checked": "Checked December 20 · Price and availability may change.",
+ "link": "https://www.ebay.com/itm/880222037018?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5339278725&customid=site-dotd&toolid=10001&mkevt=1",
+ "image": "https://i.ebayimg.com/images/g/HlsAAeSw2FBrJ4X1/s-l500.jpg",
  "cta": "View the deal on eBay"
 }
