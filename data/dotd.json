@@ -1,17 +1,17 @@
 {
- "updated": "2026-12-20",
+ "updated": "2026-12-21",
  "marketplace": "eBay",
- "name": "JAYSON TATUM",
- "alt": "Jayson Tatum 2017-18 Panini Prizm Rookie #16 PSA 10",
- "sub": "2017-18 Prizm Rookie #16 · PSA 10",
+ "name": "JOSH ALLEN",
+ "alt": "Josh Allen 2018 Panini Prizm Rookie #205 Raw",
+ "sub": "2018 Prizm Rookie #205 · Raw",
  "stats": [
-  {"label": "ASKING PRICE", "value": "$116", "red": true},
-  {"label": "MEDIAN SOLD", "value": "$126", "red": false},
-  {"label": "BELOW MEDIAN", "value": "8.2%", "red": true}
+  {"label": "ASKING PRICE", "value": "$156", "red": true},
+  {"label": "MEDIAN SOLD", "value": "$176", "red": false},
+  {"label": "BELOW MEDIAN", "value": "11.4%", "red": true}
  ],
- "sales": "Last 12 sales $103–$157 · Buy It Now.",
- "checked": "Checked December 20 · Price and availability may change.",
- "link": "https://www.ebay.com/itm/880222037018?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5339278725&customid=site-dotd&toolid=10001&mkevt=1",
- "image": "https://i.ebayimg.com/images/g/HlsAAeSw2FBrJ4X1/s-l500.jpg",
+ "sales": "Last 12 raw sales $139–$250 · Seller accepts offers.",
+ "checked": "Checked December 21 · Price and availability may change.",
+ "link": "https://www.ebay.com/itm/257907917875?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5339278725&customid=site-dotd&toolid=10001&mkevt=1",
+ "image": "https://i.ebayimg.com/images/g/JQUAAeSwBeFrKGMc/s-l500.jpg",
  "cta": "View the deal on eBay"
 }
