@@ -21,3 +21,7 @@ Images are not stored in this public repo (they belong to their photographers); 
 
 Music: set "music_seed" (an integer) in the script; music.py generates an original beat (tempo, key, chords vary
 by seed). Use a different seed for each video.
+
+Layout (Dec 21, 2026): everything important stays inside the YouTube Shorts safe area (x 70-930, y 300-1450; the
+bottom ~460px is covered by the title/caption and the lower right by the like/comment rail). Images without a fixed
+"w" are heroes: they get all the height the text leaves (a first, top image may run 980px wide). Text auto-shrinks to fit.

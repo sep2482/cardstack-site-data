@@ -4,6 +4,10 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
 W, H, FPS = 1080, 1920, 30
+# YouTube Shorts safe area: top ~250px (search/icons), bottom ~460px (title, channel, caption), right ~150px (like/comment rail)
+SAFE_X0, SAFE_X1, SAFE_Y0, SAFE_Y1 = 70, 930, 300, 1450
+CW = SAFE_X1 - SAFE_X0; CX = (SAFE_X0 + SAFE_X1) // 2
+TOP_W = 980  # max width for a first, top-of-screen image (above the button rail)
 BG = (11, 11, 15); RED = (225, 6, 0); WHITE = (245, 245, 242); GREY = (150, 150, 155)
 F = os.path.join(os.path.dirname(os.path.abspath(__file__)), "fonts")
 def font(name, size):
@@ -61,9 +65,49 @@ def load_img(el):
         _IMG[key] = im
     return _IMG[key]
 
+def img_size(el):
+    im = load_img(el)
+    w = el.get("_w") or el.get("w", CW)
+    w = min(w, TOP_W if el.get("_top") else CW); h = int(im.height * w / im.width)
+    maxh = el.get("_maxh")
+    if maxh and h > maxh: h = maxh; w = int(im.width * h / im.height)
+    return w, h
+
 def img_height(el):
-    im = load_img(el); w = el.get("w", 960)
-    return int(im.height * w / im.width)
+    return img_size(el)[1]
+
+def _text_h(d, sc):
+    text_h = 0; n_img = 0; fixed = 0
+    for el in sc["items"]:
+        if el["type"] == "image":
+            n_img += 1; text_h += el.get("gap", 40)
+            if el.get("w"): fixed += img_height(el)
+        else:
+            kind = el["type"]; size = el.get("size", 92)
+            f = font({"big": "black", "marker": "marker", "body": "body", "bold": "bold"}[kind], size)
+            lh = int(size * (1.12 if kind != "body" else 1.3))
+            text_h += lh * len(wrap(d, el["text"], f, CW)) + el.get("gap", 34)
+    return text_h, n_img, fixed
+
+def fit_images(d, sc):
+    """Give 'hero' images (no fixed w) the height the text leaves inside the safe area; shrink text if needed."""
+    area = SAFE_Y1 - SAFE_Y0
+    for _ in range(12):
+        text_h, n_img, fixed = _text_h(d, sc)
+        heroes = [el for el in sc["items"] if el["type"] == "image" and not el.get("w")]
+        need = 380 * len(heroes)
+        if text_h + fixed + need <= area: break
+        for el in sc["items"]:
+            if el["type"] == "image" and el.get("w"): el["w"] = int(el["w"] * 0.9)
+            elif el["type"] != "image": el["size"] = int(el.get("size", 92) * 0.93)
+    text_h, n_img, fixed = _text_h(d, sc)
+    avail = area - text_h - fixed
+    for el in sc["items"]:
+        if el["type"] == "image" and not el.get("w"):
+            el["_maxh"] = max(300, int(avail / max(1, len([e for e in sc["items"] if e["type"] == "image" and not e.get("w")])))); el["_w"] = CW
+            # the like/comment rail only covers the lower right, so a top image may run nearly full width
+            if el is sc["items"][0]:
+                el["_w"] = TOP_W; el["_top"] = True
 
 def layout_height(d, sc):
     h = 0
@@ -73,24 +117,26 @@ def layout_height(d, sc):
         kind = el["type"]; size = el.get("size", 92)
         f = font({"big": "black", "marker": "marker", "body": "body", "bold": "bold"}[kind], size)
         lh = int(size * (1.12 if kind != "body" else 1.3))
-        h += lh * len(wrap(d, el["text"], f, W - 160)) + el.get("gap", 34)
+        h += lh * len(wrap(d, el["text"], f, CW)) + el.get("gap", 34)
     return h
 
 def draw_scene(img, d, sc, t, idx):
     """t = seconds since the scene started."""
-    y = sc.get("y", int((H - layout_height(d, sc)) / 2 - 40))
+    if "_fitted" not in sc: fit_images(d, sc); sc["_fitted"] = True
+    lh_total = layout_height(d, sc)
+    y = sc.get("y", int(SAFE_Y0 + max(0, (SAFE_Y1 - SAFE_Y0 - lh_total) / 2)))
     for k, el in enumerate(sc["items"]):
         delay = el.get("at", k * 0.35); p = ease((t - delay) / 0.35)
         if el["type"] == "image":
             ih = img_height(el)
             if t >= delay:
-                im = load_img(el); w = el.get("w", 960)
+                im = load_img(el); w, ih = img_size(el)
                 z0, z1 = el.get("zoom", [1.0, 1.06]); z = z0 + (z1 - z0) * min(1, t / max(0.1, sc["dur"]))
                 zw, zh = int(w * z), int(ih * z)
                 frame = im.resize((zw, zh), Image.LANCZOS)
                 cx = (zw - w) // 2; cy = (zh - ih) // 2
                 frame = frame.crop((cx, cy, cx + w, cy + ih))
-                x0 = (W - w) // 2; yy = y + int((1 - p) * 30)
+                x0 = (W // 2 if el.get("_top") else CX) - w // 2; yy = y + int((1 - p) * 30)
                 shadow = Image.new("RGB", (w + 24, ih + 24), (0, 0, 0))
                 img.paste(shadow, (x0 - 12 + 8, yy - 12 + 14), mask=Image.new("L", shadow.size, int(120 * p)))
                 img.paste(frame, (x0, yy), mask=Image.new("L", frame.size, int(255 * p)))
@@ -103,12 +149,12 @@ def draw_scene(img, d, sc, t, idx):
         kind = el["type"]; size = el.get("size", 92)
         col = RED if el.get("red") else (GREY if el.get("grey") else WHITE)
         f = font({"big": "black", "marker": "marker", "body": "body", "bold": "bold"}[kind], size)
-        lines = wrap(d, el["text"], f, W - 160)
+        lines = wrap(d, el["text"], f, CW)
         lh = int(size * (1.12 if kind != "body" else 1.3))
         off = int((1 - p) * 40)
         for ln in lines:
             tw = d.textlength(ln, font=f)
-            x = (W - tw) / 2 if el.get("center", True) else 80
+            x = CX - tw / 2 if el.get("center", True) else SAFE_X0
             alpha_col = tuple(int(BG[i] + (col[i] - BG[i]) * p) for i in range(3))
             d.text((x, y + off), ln, font=f, fill=alpha_col)
             bb = d.textbbox((x, y + off), ln, font=f)
@@ -132,12 +178,13 @@ def render(script, out):
         d = ImageDraw.Draw(img)
         # brand header + progress bar
         d.rectangle([0, 0, W, 14], fill=(40, 40, 44)); d.rectangle([0, 0, int(W * ts / total), 14], fill=RED)
-        d.text((80, 120), "THE CARD STACK", font=font("black", 40), fill=WHITE)
-        d.rectangle([80, 176, 190, 183], fill=RED)
-        if script.get("tag"): d.text((W - 80 - d.textlength(script["tag"], font=font("bold", 32)), 126), script["tag"], font=font("bold", 32), fill=GREY)
+        d.text((SAFE_X0, 165), "THE CARD STACK", font=font("black", 40), fill=WHITE)
+        d.rectangle([SAFE_X0, 219, SAFE_X0 + 110, 226], fill=RED)
+        if script.get("tag"): d.text((SAFE_X1 - d.textlength(script["tag"], font=font("bold", 30)), 172), script["tag"], font=font("bold", 30), fill=RED)
+        if script.get("source"): d.text((SAFE_X0, 244), script["source"], font=font("body", 24), fill=(125, 125, 132))
         draw_scene(img, d, sc, t, idx)
-        d.text((80, H - 230), script.get("footer", "cardstackdeals.com"), font=font("bold", 38), fill=GREY)
-        if script.get("source"): d.text((80, H - 175), script["source"], font=font("body", 28), fill=(110, 110, 116))
+        ft = script.get("footer", "cardstackdeals.com")
+        d.text((CX - d.textlength(ft, font=font("bold", 36)) / 2, SAFE_Y1 + 10), ft, font=font("bold", 36), fill=GREY)
         img.save(f"{tmp}/{fi:05d}.jpg", quality=90)
     # audio: soft tick on each scene start
     sr = 44100; n = int(total * sr); buf = [0.0] * n

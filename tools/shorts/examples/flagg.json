@@ -1,1 +1,182 @@
-{"tag": "NBA", "music_seed": 3, "source": "Stats: NBA.com. Card photo: eBay seller listing", "scenes": [{"dur": 3.0, "items": [{"type": "image", "src": "img/flagg.jpg", "crop": [40, 30, 820, 1090], "at": 0, "w": 560, "zoom": [1.0, 1.05]}, {"type": "marker", "text": "Today", "size": 84, "red": true, "at": 0.2}, {"type": "big", "text": "Cooper Flagg turns 20", "size": 100, "underline": true, "at": 0.4}]}, {"dur": 2.8, "items": [{"type": "image", "src": "img/flagg.jpg", "crop": [150, 60, 780, 760], "w": 760, "zoom": [1.0, 1.1], "at": 0}, {"type": "big", "text": "His teenage run in 3 numbers", "size": 92, "at": 0.3}]}, {"dur": 3.6, "items": [{"type": "image", "src": "img/flagg.jpg", "crop": [40, 30, 820, 1090], "at": 0, "w": 420, "zoom": [1.0, 1.04]}, {"type": "big", "text": "19 \u00b7 13 \u00b7 13", "size": 150, "red": true, "circle": true, "at": 0.3}, {"type": "body", "text": "First career triple-double, Dec 17 vs. the 76ers", "size": 50, "at": 0.9}]}, {"dur": 4.4, "items": [{"type": "image", "src": "img/flagg.jpg", "crop": [40, 30, 820, 1090], "at": 0, "w": 420, "zoom": [1.04, 1.0]}, {"type": "big", "text": "35+ pts, 5+ reb, 10+ ast", "size": 92, "at": 0.2}, {"type": "body", "text": "as a teen. Only Luka Doncic and LeBron James had done that.", "size": 50, "at": 0.7}, {"type": "marker", "text": "He did it twice in one week.", "size": 70, "red": true, "at": 1.6, "underline": true}]}, {"dur": 4.4, "items": [{"type": "image", "src": "img/flagg.jpg", "crop": [40, 30, 820, 1090], "at": 0, "w": 520, "zoom": [1.0, 1.06]}, {"type": "body", "text": "This one: 2025-26 Topps Chrome Update rookie #151", "size": 46, "at": 0.2}, {"type": "big", "text": "Which Flagg are you holding?", "size": 92, "at": 0.6}, {"type": "body", "text": "Deals daily: cardstackdeals.com", "size": 42, "grey": true, "at": 1.6}]}]}
+{
+ "tag": "NBA",
+ "music_seed": 3,
+ "source": "Stats: NBA.com. Card photo: eBay seller listing",
+ "scenes": [
+  {
+   "dur": 3.0,
+   "items": [
+    {
+     "type": "image",
+     "src": "img/flagg.jpg",
+     "crop": [
+      40,
+      30,
+      820,
+      1090
+     ],
+     "at": 0,
+     "zoom": [
+      1.0,
+      1.05
+     ]
+    },
+    {
+     "type": "marker",
+     "text": "Today",
+     "size": 84,
+     "red": true,
+     "at": 0.2
+    },
+    {
+     "type": "big",
+     "text": "Cooper Flagg turns 20",
+     "size": 100,
+     "underline": true,
+     "at": 0.4
+    }
+   ]
+  },
+  {
+   "dur": 2.8,
+   "items": [
+    {
+     "type": "image",
+     "src": "img/flagg.jpg",
+     "crop": [
+      150,
+      60,
+      780,
+      760
+     ],
+     "zoom": [
+      1.0,
+      1.1
+     ],
+     "at": 0
+    },
+    {
+     "type": "big",
+     "text": "His teenage run in 3 numbers",
+     "size": 92,
+     "at": 0.3
+    }
+   ]
+  },
+  {
+   "dur": 3.6,
+   "items": [
+    {
+     "type": "image",
+     "src": "img/flagg.jpg",
+     "crop": [
+      40,
+      30,
+      820,
+      1090
+     ],
+     "at": 0,
+     "w": 420,
+     "zoom": [
+      1.0,
+      1.04
+     ]
+    },
+    {
+     "type": "big",
+     "text": "19 \u00b7 13 \u00b7 13",
+     "size": 135,
+     "red": true,
+     "circle": true,
+     "at": 0.3
+    },
+    {
+     "type": "body",
+     "text": "First career triple-double, Dec 17 vs. the 76ers",
+     "size": 50,
+     "at": 0.9
+    }
+   ]
+  },
+  {
+   "dur": 4.4,
+   "items": [
+    {
+     "type": "image",
+     "src": "img/flagg.jpg",
+     "crop": [
+      40,
+      30,
+      820,
+      1090
+     ],
+     "at": 0,
+     "w": 420,
+     "zoom": [
+      1.04,
+      1.0
+     ]
+    },
+    {
+     "type": "big",
+     "text": "35+ pts, 5+ reb, 10+ ast",
+     "size": 92,
+     "at": 0.2
+    },
+    {
+     "type": "body",
+     "text": "as a teen. Only Luka Doncic and LeBron James had done that.",
+     "size": 50,
+     "at": 0.7
+    },
+    {
+     "type": "marker",
+     "text": "He did it twice in one week.",
+     "size": 70,
+     "red": true,
+     "at": 1.6,
+     "underline": true
+    }
+   ]
+  },
+  {
+   "dur": 4.4,
+   "items": [
+    {
+     "type": "image",
+     "src": "img/flagg.jpg",
+     "crop": [
+      40,
+      30,
+      820,
+      1090
+     ],
+     "at": 0,
+     "zoom": [
+      1.0,
+      1.06
+     ]
+    },
+    {
+     "type": "body",
+     "text": "This one: 2025-26 Topps Chrome Update rookie #151",
+     "size": 46,
+     "at": 0.2
+    },
+    {
+     "type": "big",
+     "text": "Which Flagg are you holding?",
+     "size": 92,
+     "at": 0.6
+    },
+    {
+     "type": "body",
+     "text": "Deals daily: cardstackdeals.com",
+     "size": 42,
+     "grey": true,
+     "at": 1.6
+    }
+   ]
+  }
+ ]
+}

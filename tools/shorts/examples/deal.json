@@ -1,1 +1,256 @@
-{"tag": "BUYER TIP", "music_seed": 11, "source": "Deal checked Dec 20, 2026. Photo: eBay seller listing", "scenes": [{"dur": 2.6, "items": [{"type": "image", "src": "img/tatum.jpg", "at": 0, "w": 420, "zoom": [1.0, 1.04]}, {"type": "marker", "text": "Stop", "size": 110, "red": true, "underline": true, "at": 0.2}, {"type": "big", "text": "checking asking prices.", "size": 100, "at": 0.4}]}, {"dur": 3.0, "items": [{"type": "image", "src": "img/tatum.jpg", "at": 0, "w": 560, "zoom": [1.0, 1.06]}, {"type": "big", "text": "Listed at $116.", "size": 110, "at": 0.3}, {"type": "marker", "text": "Good deal?", "size": 84, "red": true, "at": 1.0}]}, {"dur": 3.4, "items": [{"type": "image", "src": "img/tatum.jpg", "at": 0, "crop": [60, 60, 800, 290], "w": 960, "zoom": [1.0, 1.04], "circle_at": [0.72, 0.25, 0.98, 0.75]}, {"type": "marker", "text": "1", "size": 100, "red": true, "at": 0.3}, {"type": "big", "text": "Match the exact card", "size": 96, "at": 0.4}, {"type": "body", "text": "2017 Prizm #16 \u00b7 PSA 10 \u00b7 base, not Silver", "size": 50, "at": 0.8}]}, {"dur": 3.2, "items": [{"type": "image", "src": "img/tatum.jpg", "w": 300, "zoom": [1.0, 1.04], "at": 0}, {"type": "marker", "text": "2", "size": 100, "red": true, "at": 0}, {"type": "big", "text": "Check SOLD prices", "size": 96, "at": 0.1}, {"type": "body", "text": "Its last 12 PSA 10 sales on eBay:", "size": 52, "at": 0.5}, {"type": "big", "text": "$103 to $157", "size": 130, "red": true, "at": 0.9}]}, {"dur": 3.2, "items": [{"type": "image", "src": "img/tatum.jpg", "w": 300, "zoom": [1.0, 1.04], "at": 0}, {"type": "marker", "text": "3", "size": 100, "red": true, "at": 0}, {"type": "big", "text": "Skip the extremes. The middle sale:", "size": 88, "at": 0.1}, {"type": "big", "text": "$126", "size": 170, "red": true, "circle": true, "at": 0.8}]}, {"dur": 3.6, "items": [{"type": "image", "src": "img/tatum.jpg", "at": 0, "w": 380, "zoom": [1.0, 1.04]}, {"type": "marker", "text": "4", "size": 90, "red": true, "at": 0.1}, {"type": "big", "text": "$116 delivered vs $126", "size": 88, "at": 0.3}, {"type": "big", "text": "8.2% under", "size": 130, "red": true, "underline": true, "at": 1.0}]}, {"dur": 3.6, "items": [{"type": "image", "src": "img/tatum.jpg", "w": 360, "zoom": [1.0, 1.04], "at": 0}, {"type": "body", "text": "That's how we vet every deal we post.", "size": 56, "at": 0}, {"type": "big", "text": "Now go check your watchlist.", "size": 100, "red": true, "at": 0.5}, {"type": "body", "text": "Daily deals: cardstackdeals.com", "size": 42, "grey": true, "at": 1.5}]}]}
+{
+ "tag": "BUYER TIP",
+ "music_seed": 11,
+ "source": "Deal checked Dec 20, 2026. Photo: eBay seller listing",
+ "scenes": [
+  {
+   "dur": 2.6,
+   "items": [
+    {
+     "type": "image",
+     "src": "img/tatum.jpg",
+     "at": 0,
+     "w": 420,
+     "zoom": [
+      1.0,
+      1.04
+     ]
+    },
+    {
+     "type": "marker",
+     "text": "Stop",
+     "size": 110,
+     "red": true,
+     "underline": true,
+     "at": 0.2
+    },
+    {
+     "type": "big",
+     "text": "checking asking prices.",
+     "size": 100,
+     "at": 0.4
+    }
+   ]
+  },
+  {
+   "dur": 3.0,
+   "items": [
+    {
+     "type": "image",
+     "src": "img/tatum.jpg",
+     "at": 0,
+     "zoom": [
+      1.0,
+      1.06
+     ]
+    },
+    {
+     "type": "big",
+     "text": "Listed at $116.",
+     "size": 110,
+     "at": 0.3
+    },
+    {
+     "type": "marker",
+     "text": "Good deal?",
+     "size": 84,
+     "red": true,
+     "at": 1.0
+    }
+   ]
+  },
+  {
+   "dur": 3.4,
+   "items": [
+    {
+     "type": "image",
+     "src": "img/tatum.jpg",
+     "at": 0,
+     "crop": [
+      60,
+      60,
+      800,
+      290
+     ],
+     "zoom": [
+      1.0,
+      1.04
+     ],
+     "circle_at": [
+      0.72,
+      0.25,
+      0.98,
+      0.75
+     ]
+    },
+    {
+     "type": "marker",
+     "text": "1",
+     "size": 100,
+     "red": true,
+     "at": 0.3
+    },
+    {
+     "type": "big",
+     "text": "Match the exact card",
+     "size": 96,
+     "at": 0.4
+    },
+    {
+     "type": "body",
+     "text": "2017 Prizm #16 \u00b7 PSA 10 \u00b7 base, not Silver",
+     "size": 50,
+     "at": 0.8
+    }
+   ]
+  },
+  {
+   "dur": 3.2,
+   "items": [
+    {
+     "type": "image",
+     "src": "img/tatum.jpg",
+     "w": 420,
+     "zoom": [
+      1.0,
+      1.04
+     ],
+     "at": 0
+    },
+    {
+     "type": "marker",
+     "text": "2",
+     "size": 100,
+     "red": true,
+     "at": 0
+    },
+    {
+     "type": "big",
+     "text": "Check SOLD prices",
+     "size": 96,
+     "at": 0.1
+    },
+    {
+     "type": "body",
+     "text": "Its last 12 PSA 10 sales on eBay:",
+     "size": 52,
+     "at": 0.5
+    },
+    {
+     "type": "big",
+     "text": "$103 to $157",
+     "size": 117,
+     "red": true,
+     "at": 0.9
+    }
+   ]
+  },
+  {
+   "dur": 3.2,
+   "items": [
+    {
+     "type": "image",
+     "src": "img/tatum.jpg",
+     "w": 420,
+     "zoom": [
+      1.0,
+      1.04
+     ],
+     "at": 0
+    },
+    {
+     "type": "marker",
+     "text": "3",
+     "size": 100,
+     "red": true,
+     "at": 0
+    },
+    {
+     "type": "big",
+     "text": "Skip the extremes. The middle sale:",
+     "size": 88,
+     "at": 0.1
+    },
+    {
+     "type": "big",
+     "text": "$126",
+     "size": 153,
+     "red": true,
+     "circle": true,
+     "at": 0.8
+    }
+   ]
+  },
+  {
+   "dur": 3.6,
+   "items": [
+    {
+     "type": "image",
+     "src": "img/tatum.jpg",
+     "at": 0,
+     "w": 420,
+     "zoom": [
+      1.0,
+      1.04
+     ]
+    },
+    {
+     "type": "marker",
+     "text": "4",
+     "size": 90,
+     "red": true,
+     "at": 0.1
+    },
+    {
+     "type": "big",
+     "text": "$116 delivered vs $126",
+     "size": 88,
+     "at": 0.3
+    },
+    {
+     "type": "big",
+     "text": "8.2% under",
+     "size": 117,
+     "red": true,
+     "underline": true,
+     "at": 1.0
+    }
+   ]
+  },
+  {
+   "dur": 3.6,
+   "items": [
+    {
+     "type": "image",
+     "src": "img/tatum.jpg",
+     "w": 420,
+     "zoom": [
+      1.0,
+      1.04
+     ],
+     "at": 0
+    },
+    {
+     "type": "body",
+     "text": "That's how we vet every deal we post.",
+     "size": 56,
+     "at": 0
+    },
+    {
+     "type": "big",
+     "text": "Now go check your watchlist.",
+     "size": 100,
+     "red": true,
+     "at": 0.5
+    },
+    {
+     "type": "body",
+     "text": "Daily deals: cardstackdeals.com",
+     "size": 42,
+     "grey": true,
+     "at": 1.5
+    }
+   ]
+  }
+ ]
+}
