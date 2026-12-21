@@ -1,5 +1,6 @@
 """Render a vertical Short from a JSON script. Usage: python3 render.py script.json out.mp4"""
 import json, math, random, subprocess, sys, os, wave, struct
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
 W, H, FPS = 1080, 1920, 30
@@ -50,9 +51,25 @@ def marker_circle(d, box, prog, seed):
         pts.append((cx + rx * r * math.cos(a), cy + ry * r * math.sin(a)))
     if len(pts) > 1: d.line(pts, fill=RED, width=9, joint="curve")
 
+_IMG = {}
+def load_img(el):
+    key = (el["src"], tuple(el.get("crop", [])), el.get("rotate", 0))
+    if key not in _IMG:
+        im = Image.open(el["src"]).convert("RGB")
+        if el.get("crop"): im = im.crop(tuple(el["crop"]))
+        if el.get("rotate"): im = im.rotate(el["rotate"], expand=True)
+        _IMG[key] = im
+    return _IMG[key]
+
+def img_height(el):
+    im = load_img(el); w = el.get("w", 960)
+    return int(im.height * w / im.width)
+
 def layout_height(d, sc):
     h = 0
     for el in sc["items"]:
+        if el["type"] == "image":
+            h += img_height(el) + el.get("gap", 40); continue
         kind = el["type"]; size = el.get("size", 92)
         f = font({"big": "black", "marker": "marker", "body": "body", "bold": "bold"}[kind], size)
         lh = int(size * (1.12 if kind != "body" else 1.3))
@@ -64,6 +81,24 @@ def draw_scene(img, d, sc, t, idx):
     y = sc.get("y", int((H - layout_height(d, sc)) / 2 - 40))
     for k, el in enumerate(sc["items"]):
         delay = el.get("at", k * 0.35); p = ease((t - delay) / 0.35)
+        if el["type"] == "image":
+            ih = img_height(el)
+            if t >= delay:
+                im = load_img(el); w = el.get("w", 960)
+                z0, z1 = el.get("zoom", [1.0, 1.06]); z = z0 + (z1 - z0) * min(1, t / max(0.1, sc["dur"]))
+                zw, zh = int(w * z), int(ih * z)
+                frame = im.resize((zw, zh), Image.LANCZOS)
+                cx = (zw - w) // 2; cy = (zh - ih) // 2
+                frame = frame.crop((cx, cy, cx + w, cy + ih))
+                x0 = (W - w) // 2; yy = y + int((1 - p) * 30)
+                shadow = Image.new("RGB", (w + 24, ih + 24), (0, 0, 0))
+                img.paste(shadow, (x0 - 12 + 8, yy - 12 + 14), mask=Image.new("L", shadow.size, int(120 * p)))
+                img.paste(frame, (x0, yy), mask=Image.new("L", frame.size, int(255 * p)))
+                if el.get("border", True): d.rectangle([x0 - 3, yy - 3, x0 + w + 2, yy + ih + 2], outline=RED if el.get("red_border") else (60, 60, 66), width=3)
+                if el.get("circle_at"):
+                    bx0, by0, bx1, by1 = el["circle_at"]
+                    marker_circle(d, (x0 + bx0 * w, yy + by0 * ih, x0 + bx1 * w, yy + by1 * ih), ease((t - delay - 0.5) / 0.6), idx * 3 + k)
+            y += ih + el.get("gap", 40); continue
         if t < delay: continue
         kind = el["type"]; size = el.get("size", 92)
         col = RED if el.get("red") else (GREY if el.get("grey") else WHITE)
@@ -106,17 +141,19 @@ def render(script, out):
         img.save(f"{tmp}/{fi:05d}.jpg", quality=90)
     # audio: soft tick on each scene start
     sr = 44100; n = int(total * sr); buf = [0.0] * n
-    for s0 in starts:
-        st = int(s0 * sr)
-        for i in range(int(0.06 * sr)):
-            if st + i < n: buf[st + i] += 0.22 * math.sin(2 * math.pi * 1800 * i / sr) * math.exp(-i / (0.012 * sr))
-        for i in range(int(0.25 * sr)):
-            if st + i < n: buf[st + i] += 0.18 * math.sin(2 * math.pi * 70 * i / sr) * math.exp(-i / (0.08 * sr))
+    # no beeps or ticks on cuts (Sean, Dec 21, 2026); the music carries the audio
     with wave.open(out + ".wav", "w") as w:
         w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr)
         w.writeframes(b"".join(struct.pack("<h", int(max(-1, min(1, v)) * 32000)) for v in buf))
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", str(FPS), "-i", f"{tmp}/%05d.jpg", "-i", out + ".wav",
-                    "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "128k",
+    inputs = ["-i", out + ".wav"]; afilter = []
+    if script.get("music_seed") is not None:
+        import music
+        bpm = music.make_beat(total, int(script["music_seed"]), out + ".music.wav")
+        inputs += ["-i", out + ".music.wav"]
+        afilter = ["-filter_complex", "[2:a]volume=0.8[m];[1:a]volume=0.0[t];[m][t]amix=inputs=2:normalize=0[a]", "-map", "0:v", "-map", "[a]"]
+        print("music bpm", bpm)
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", str(FPS), "-i", f"{tmp}/%05d.jpg", *inputs, *afilter,
+                    "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k",
                     "-shortest", "-movflags", "+faststart", out], check=True)
     print(out, total, "s")
 
