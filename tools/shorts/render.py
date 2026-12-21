@@ -195,7 +195,7 @@ def render(script, out):
     inputs = ["-i", out + ".wav"]; afilter = []
     if script.get("music_seed") is not None:
         import music
-        bpm = music.make_beat(total, int(script["music_seed"]), out + ".music.wav")
+        bpm = music.make_beat(total, int(script["music_seed"]), out + ".music.wav", script.get("music_style"))
         inputs += ["-i", out + ".music.wav"]
         afilter = ["-filter_complex", "[2:a]volume=0.8[m];[1:a]volume=0.0[t];[m][t]amix=inputs=2:normalize=0[a]", "-map", "0:v", "-map", "[a]"]
         print("music bpm", bpm)

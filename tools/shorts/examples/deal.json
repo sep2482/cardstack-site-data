@@ -1,6 +1,7 @@
 {
  "tag": "BUYER TIP",
- "music_seed": 11,
+ "music_style": "funk",
+ "music_seed": 23,
  "source": "Deal checked Dec 20, 2026. Photo: eBay seller listing",
  "scenes": [
   {
@@ -98,7 +99,7 @@
     },
     {
      "type": "body",
-     "text": "2017 Prizm #16 \u00b7 PSA 10 \u00b7 base, not Silver",
+     "text": "2017 Prizm #16 · PSA 10 · base, not Silver",
      "size": 50,
      "at": 0.8
     }

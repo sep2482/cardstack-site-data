@@ -25,3 +25,9 @@ by seed). Use a different seed for each video.
 Layout (Dec 21, 2026): everything important stays inside the YouTube Shorts safe area (x 70-930, y 300-1450; the
 bottom ~460px is covered by the title/caption and the lower right by the like/comment rail). Images without a fixed
 "w" are heroes: they get all the height the text leaves (a first, top image may run 980px wide). Text auto-shrinks to fit.
+
+## Music styles (Dec 21, 2026)
+Sean: if every video sounds the same, viewers stop watching. `music.py` now has seven original styles, each with its own drums, instruments, tempo and groove:
+`lofi`, `trap`, `funk`, `house`, `cinematic`, `pop`, `afro`. Set `"music_style"` in the script (and a `"music_seed"`, which varies chords, melody and patterns inside the style).
+Rotate: never the same style twice in a row, and no style more than once in any 4 videos in a row. Match the mood: big sales and records → cinematic or trap; birthdays, milestones and hype → trap, pop or house; buyer education and deal checks → funk, lofi or afro.
+Preview a style: `python3 music.py 20 <seed> <style> out.wav`. Output is stereo; no beeps, square waves or retro computer tones.

@@ -1,6 +1,7 @@
 {
  "tag": "NBA",
- "music_seed": 3,
+ "music_style": "trap",
+ "music_seed": 21,
  "source": "Stats: NBA.com. Card photo: eBay seller listing",
  "scenes": [
   {
@@ -84,7 +85,7 @@
     },
     {
      "type": "big",
-     "text": "19 \u00b7 13 \u00b7 13",
+     "text": "19 · 13 · 13",
      "size": 135,
      "red": true,
      "circle": true,
