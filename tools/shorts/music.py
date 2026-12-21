@@ -12,6 +12,9 @@ from scipy.signal import butter, sosfilt, lfilter, fftconvolve, sawtooth
 
 SR = 44100
 STYLES = ["lofi", "trap", "funk", "house", "cinematic", "pop", "afro"]
+# Themed styles: original music in the FEEL of a topic, never a copy of a real theme or song.
+THEMED = ["hero", "space", "celtic", "westcoast", "latin", "brassband", "soul"]
+ALL_STYLES = STYLES + THEMED
 SCALES = {"minor": [0, 2, 3, 5, 7, 8, 10], "major": [0, 2, 4, 5, 7, 9, 11], "dorian": [0, 2, 3, 5, 7, 9, 10]}
 
 
@@ -39,7 +42,7 @@ def adsr(n, a=0.005, d=0.1, s=0.7, r=0.1):
     t = tt(n); e = np.ones(n) * s
     e = np.where(t < a, t / max(a, 1e-4), e)
     m = (t >= a) & (t < a + d); e[m] = 1 - (1 - s) * (t[m] - a) / d
-    rs = max(1, int(r * SR)); e[-rs:] *= np.linspace(1, 0, rs)
+    rs = max(1, min(n, int(r * SR))); e[-rs:] *= np.linspace(1, 0, rs)
     return e
 
 
@@ -121,12 +124,12 @@ def marimba(f, n):
         * np.minimum(1, t / 0.002)
 
 
-def strings(f, n, rng, cutoff=2200):
+def strings(f, n, rng, cutoff=2200, attack=0.35):
     t = tt(n); x = np.zeros(n)
     for d in (-0.004, 0, 0.0045):
         x += sawtooth(2 * np.pi * f * (1 + d) * t + rng.uniform(0, 6.28))
     x = lp(x, cutoff, 4) * (1 + 0.03 * np.sin(2 * np.pi * 5.5 * t))
-    return x * adsr(n, 0.35, 0.3, 0.8, 0.4) / 3
+    return x * adsr(n, attack, 0.3, 0.8, min(0.4, n / SR / 3)) / 3
 
 
 def organ(f, n):
@@ -146,6 +149,65 @@ def b808(f, n, glide_from=None):
     g = g * (1 + 0.5 * np.exp(-t * 45))
     return np.tanh(2.2 * np.sin(2 * np.pi * np.cumsum(g) / SR)) * np.exp(-t * 1.3)
 
+
+
+def brass(f, n, rng, cutoff=1800):
+    """Brass section: detuned filtered saws, swelling attack, slow vibrato (horns, not a synth beep)."""
+    t = tt(n); vib = 1 + 0.004 * np.sin(2 * np.pi * 5.2 * t) * np.minimum(1, t / 0.4)
+    x = sum(sawtooth(2 * np.pi * np.cumsum(f * (1 + d) * vib) / SR + rng.uniform(0, 6.28)) for d in (-0.006, 0, 0.005))
+    bright = lp(x, cutoff * 1.8, 2) * np.minimum(1, t / 0.05)
+    return (lp(x, cutoff, 2) * 0.7 + bright * 0.3) * adsr(n, 0.06, 0.2, 0.75, 0.15) / 3
+
+
+def timpani(n, f0):
+    t = tt(n)
+    return (np.sin(2 * np.pi * f0 * t) + 0.5 * np.sin(2 * np.pi * f0 * 1.5 * t) * np.exp(-t * 4)) * np.exp(-t * 2.5)
+
+
+def choir(f, n, rng):
+    """Wordless 'aah' choir pad: saws through two vowel formants."""
+    t = tt(n)
+    x = sum(sawtooth(2 * np.pi * f * (1 + d) * t + rng.uniform(0, 6.28)) for d in (-0.007, 0, 0.006))
+    x = bp(x, 650, 1100) * 0.8 + bp(x, 1000, 1400) * 0.5
+    return x * adsr(n, 0.5, 0.3, 0.85, 0.5) / 3
+
+
+def fiddle(f, n, rng):
+    t = tt(n); vib = 1 + 0.006 * np.sin(2 * np.pi * 6 * t) * np.minimum(1, t / 0.15)
+    x = sawtooth(2 * np.pi * np.cumsum(f * vib) / SR)
+    x = bp(x, 400, 4000) + 0.3 * bp(x, 2500, 3500)
+    return x * adsr(n, 0.03, 0.1, 0.8, 0.06) * 0.5
+
+
+def whistle(f, n, rng):
+    """Tin whistle: breathy tone with a flick of ornament at the start."""
+    t = tt(n); vib = 1 + 0.004 * np.sin(2 * np.pi * 5.5 * t)
+    orn = 1 + 0.06 * np.exp(-t * 60)
+    tone = np.sin(2 * np.pi * np.cumsum(f * vib * orn) / SR) + 0.15 * np.sin(2 * np.pi * np.cumsum(2 * f * vib) / SR)
+    breath = bp(rng.uniform(-1, 1, n), f * 0.8, f * 1.6) * 0.25
+    return (tone + breath) * adsr(n, 0.02, 0.05, 0.8, 0.05) * 0.6
+
+
+def glide_lead(f, n, f_from=None):
+    """West Coast portamento lead: filtered saw sliding into the note, wide vibrato."""
+    t = tt(n); g = f if f_from is None else f + (f_from - f) * np.exp(-t * 14)
+    g = g * (1 + 0.008 * np.sin(2 * np.pi * 5 * t) * np.minimum(1, t / 0.2))
+    return lp(sawtooth(2 * np.pi * np.cumsum(g) / SR), 1600, 2) * adsr(n, 0.02, 0.1, 0.8, 0.08) * 0.6
+
+
+def tuba(f, n):
+    t = tt(n)
+    return lp(sawtooth(2 * np.pi * f * t), 500, 2) * adsr(n, 0.03, 0.1, 0.8, 0.05)
+
+
+def timbale(n, f0):
+    t = tt(n)
+    return (np.sin(2 * np.pi * f0 * t) * 0.7 + np.sin(2 * np.pi * f0 * 2.3 * t) * 0.3) * np.exp(-t * 14)
+
+
+def tambourine(n, rng):
+    t = tt(n)
+    return bp(rng.uniform(-1, 1, n), 6000, 14000) * np.exp(-t * 25) * (1 + 0.5 * np.sin(2 * np.pi * 55 * t))
 
 # ---------- harmony ----------
 def chord_tones(key, scale, deg, size=4):
@@ -186,6 +248,7 @@ class Mix:
 def make_beat(seconds, seed, out_wav, style=None):
     rng = np.random.default_rng(seed)
     style = style or STYLES[seed % len(STYLES)]
+    assert style in ALL_STYLES, f"unknown style {style}; choose from {ALL_STYLES}"
     cfg = {
         "lofi":      dict(bpm=rng.integers(76, 88), scale="minor", swing=0.6, room=1.8),
         "trap":      dict(bpm=rng.choice([136, 140, 145]), scale="minor", swing=0.5, room=1.4),
@@ -194,6 +257,13 @@ def make_beat(seconds, seed, out_wav, style=None):
         "cinematic": dict(bpm=rng.integers(84, 96), scale="minor", swing=0.5, room=3.0),
         "pop":       dict(bpm=rng.integers(110, 120), scale="major", swing=0.5, room=1.3),
         "afro":      dict(bpm=rng.integers(100, 108), scale="major", swing=0.56, room=1.2),
+        "hero":      dict(bpm=rng.integers(112, 124), scale=rng.choice(["major", "minor"]), swing=0.5, room=2.6),
+        "space":     dict(bpm=rng.integers(80, 92), scale="minor", swing=0.5, room=3.2),
+        "celtic":    dict(bpm=rng.integers(150, 165), scale=rng.choice(["major", "dorian"]), swing=0.5, room=1.0),
+        "westcoast": dict(bpm=rng.integers(88, 96), scale="minor", swing=0.57, room=1.2),
+        "latin":     dict(bpm=rng.integers(92, 100), scale="minor", swing=0.5, room=1.0),
+        "brassband": dict(bpm=rng.integers(100, 112), scale="major", swing=0.6, room=1.4),
+        "soul":      dict(bpm=rng.integers(92, 104), scale="major", swing=0.55, room=1.6),
     }[style]
     bpm = int(cfg["bpm"]); scale = str(cfg["scale"]); swing = cfg["swing"]
     step = 60 / bpm / 4
@@ -208,7 +278,8 @@ def make_beat(seconds, seed, out_wav, style=None):
 
     # a 2-bar motif reused through the track (repetition makes it catchy)
     motif = [(i, int(rng.integers(0, 5))) for i in range(32) if rng.random() < {"lofi": .25, "trap": .3, "funk": .2,
-             "house": .22, "cinematic": .5, "pop": .3, "afro": .38}[style]]
+             "house": .22, "cinematic": .5, "pop": .3, "afro": .38, "hero": .35, "space": .22, "celtic": .55,
+             "westcoast": .2, "latin": .3, "brassband": .32, "soul": .22}[style]]
     roll_bar = int(rng.integers(1, 4))
 
     for s in range(steps):
@@ -288,6 +359,65 @@ def make_beat(seconds, seed, out_wav, style=None):
                 for mi in ch[:3]: m.add(epiano(hz(mi + 12), bar_n), pos, .07, .2, .5)
             if i in (0, 6, 10): m.add(sub(hz(root - 12 + (0 if i != 10 else 7)), int(step * 3 * SR), 1.3), pos, .4)
 
+        elif style == "hero":        # superhero: driving strings ostinato, brass fanfare, big drums
+            if i in (0, 8) or (i == 14 and bar % 2): m.add(kick(int(.6 * SR), "boom", rng), pos, .8, 0, .3)
+            if i in (4, 12): m.add(snare(int(.35 * SR), rng, 180, 6000), pos, .5, 0, .6)
+            if i % 2 == 0: m.add(strings(hz(root + (12 if i % 4 else 0)), int(step * 2 * SR), rng, 3000, 0.01), pos, .16, -.4, .3)
+            if i == 0:
+                for k, mi in enumerate(ch[:3]): m.add(brass(hz(mi), int(14 * step * SR), rng), pos, .16, -.3 + .3 * k, .6)
+                m.add(timpani(int(1.2 * SR), hz(root - 24)), pos, .45, .2, .5)
+            if bar % 4 == 3 and i >= 12: m.add(timpani(int(.4 * SR), hz(root - 24)), pos, .3, .2, .4)
+        elif style == "space":       # space opera: choir, low strings, timpani rolls, slow and huge
+            if i == 0:
+                for k, mi in enumerate(ch[:3]): m.add(choir(hz(mi + 12), bar_n, rng), pos, .2, -.5 + .5 * k, .9)
+                m.add(strings(hz(root - 12), bar_n, rng, 900), pos, .25, 0, .5)
+                m.add(timpani(int(1.6 * SR), hz(root - 24)), pos, .5, 0, .7)
+            if i in (8,): m.add(kick(int(1.0 * SR), "boom", rng), pos, .55, 0, .6)
+            if bar % 2 == 1 and i >= 12: m.add(timpani(int(.3 * SR), hz(root - 24)), pos, .18 + .05 * (i - 12), 0, .5)
+            if i in (4, 12) and bar % 2 == 0: m.add(brass(hz(ch[0] + 12), int(step * 6 * SR), rng, 1400), pos, .14, .3, .8)
+        elif style == "celtic":      # Celtic punk / pub feel: fiddle and whistle over driving drums and bodhran
+            if i in (0, 8) or i in (6, 14) and bar % 2: m.add(kick(int(.25 * SR), "punch", rng), pos, .7)
+            if i in (4, 12): m.add(snare(int(.25 * SR), rng, 210, 8000), pos, .55, 0, .3)
+            if i % 2 == 0: m.add(hat(int(.08 * SR), rng, open_=(i % 4 == 2)), pos, .1, .3)
+            if i % 4 in (0, 3): m.add(tom(int(.25 * SR), 90), pos, .25, -.3)            # bodhran
+            if i % 2 == 0:
+                for k, mi in enumerate(ch[:3]):                                          # strummed guitar
+                    m.add(lp(pluck(hz(mi), int(.3 * SR), rng, .985, .8), 5000), pos + int(k * .006 * SR), .14, -.35)
+            if i % 4 == 0: m.add(lp(pluck(hz(root - 12), int(.35 * SR), rng, .99, .5), 1200), pos, .6)
+        elif style == "westcoast":   # West Coast G-funk feel: laid-back drums, deep bass, sliding lead
+            if i in (0, 7, 10): m.add(kick(int(.4 * SR), "punch", rng), pos, .8)
+            if i in (4, 12): m.add(clap(int(.3 * SR), rng), pos, .45, 0, .3)
+            if i % 2 == 0: m.add(hat(int(.05 * SR), rng), pos, .1, .3)
+            if i in (0, 3, 8, 10, 14): m.add(sub(hz(root - 12 + (7 if i == 14 else 0)), int(step * 2.5 * SR), 1.8), pos, .5)
+            if i == 0:
+                for mi in ch: m.add(epiano(hz(mi + 12), bar_n), pos, .09, -.3, .3)
+        elif style == "latin":       # dembow / reggaeton feel with timbales and piano montuno
+            if i in (0, 4, 8, 12): m.add(kick(int(.3 * SR), "punch", rng), pos, .8)
+            if i in (3, 6, 11, 14): m.add(snare(int(.15 * SR), rng, 230, 7000), pos, .38, .1, .2)
+            if i in (2, 10) or (i == 15 and bar % 2): m.add(timbale(int(.2 * SR), 420 + 60 * (i % 3)), pos, .22, .45, .3)
+            m.add(shaker(int(.05 * SR), rng), pos, .05, -.4)
+            if i in (0, 3, 6, 10, 12):
+                mi = ch[(i // 3) % 3] + 12
+                m.add(piano(hz(mi + 12), int(.3 * SR)), pos, .14, -.2, .3); m.add(piano(hz(mi + 24), int(.3 * SR)), pos, .08, -.2, .3)
+            if i in (0, 3, 8, 11): m.add(sub(hz(root - 12), int(step * 2.5 * SR), 1.6), pos, .45)
+        elif style == "brassband":   # New Orleans second line: snare rolls, tuba bass, horn stabs
+            if i in (0, 10): m.add(kick(int(.4 * SR), "soft", rng), pos, .7)
+            if i in (4, 12) or (i in (7, 15) and rng.random() < .6): m.add(snare(int(.2 * SR), rng, 220, 8000), pos, .35 if i in (4, 12) else .18, .1, .3)
+            if i % 4 == 2: m.add(rim(int(.08 * SR)), pos, .12, -.3)
+            if i in (0, 4, 8, 12, 14): m.add(tuba(hz(root - 12 + (7 if i in (4, 12) else 0)), int(step * 1.8 * SR)), pos, .55)
+            if i in (6, 14) and bar % 2 == 0:
+                for k, mi in enumerate(ch[:3]): m.add(brass(hz(mi + 12), int(step * 1.5 * SR), rng, 2600), pos, .16, -.3 + .3 * k, .4)
+        elif style == "soul":        # Motown / Philly soul: tambourine, warm keys, walking bass, string swells
+            if i in (0, 8) or (i == 10 and bar % 2): m.add(kick(int(.35 * SR), "soft", rng), pos, .7)
+            if i in (4, 12): m.add(snare(int(.25 * SR), rng, 200, 6000), pos, .45, 0, .4)
+            if i in (4, 12): m.add(tambourine(int(.2 * SR), rng), pos, .18, .4)
+            if i % 2 == 0: m.add(tambourine(int(.06 * SR), rng), pos, .06, .4)
+            if i % 4 == 0:
+                for k, mi in enumerate(ch): m.add(epiano(hz(mi + 12), int(4 * step * SR)), pos, .09, -.2, .35)
+                m.add(lp(pluck(hz(root - 12 + [0, 4, 7, 9][(i // 4) % 4]), int(.5 * SR), rng, .99, .5), 1400), pos, .6)
+            if i == 0 and bar % 2 == 0:
+                for mi in ch[:3]: m.add(strings(hz(mi + 24), int(32 * step * SR), rng, 3200), pos, .07, .3, .7)
+
         # lead motif (from bar 2 so the hook text lands first, then the tune comes in)
         if bar >= 1:
             for (ms, idx) in motif:
@@ -299,7 +429,14 @@ def make_beat(seconds, seed, out_wav, style=None):
                              "house": lambda f: piano(f, int(.4 * SR)),
                              "cinematic": lambda f: strings(f, int(.8 * SR), rng, 3500),
                              "pop": lambda f: marimba(f, int(.6 * SR)),
-                             "afro": lambda f: marimba(f, int(.5 * SR))}[style]
+                             "afro": lambda f: marimba(f, int(.5 * SR)),
+                             "hero": lambda f: brass(f, int(.45 * SR), rng, 2600),
+                             "space": lambda f: brass(f / 2, int(1.0 * SR), rng, 1600),
+                             "celtic": lambda f: (fiddle if (s // 32) % 2 else whistle)(f, int(.22 * SR), rng),
+                             "westcoast": lambda f: glide_lead(f, int(.6 * SR), f * 0.94),
+                             "latin": lambda f: lp(pluck(f, int(.5 * SR), rng, .993, .8), 5000),
+                             "brassband": lambda f: brass(f, int(.3 * SR), rng, 3000),
+                             "soul": lambda f: organ(f, int(.4 * SR))}[style]
                     m.add(voice(hz(pitch)), pos, .16, .25, .5)
 
     out = m.render(cfg["room"])

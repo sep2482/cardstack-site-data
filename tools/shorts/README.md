@@ -31,3 +31,23 @@ Sean: if every video sounds the same, viewers stop watching. `music.py` now has 
 `lofi`, `trap`, `funk`, `house`, `cinematic`, `pop`, `afro`. Set `"music_style"` in the script (and a `"music_seed"`, which varies chords, melody and patterns inside the style).
 Rotate: never the same style twice in a row, and no style more than once in any 4 videos in a row. Match the mood: big sales and records → cinematic or trap; birthdays, milestones and hype → trap, pop or house; buyer education and deal checks → funk, lofi or afro.
 Preview a style: `python3 music.py 20 <seed> <style> out.wav`. Output is stereo; no beeps, square waves or retro computer tones.
+
+## Themed styles (Dec 21, 2026)
+Sean: match the music to the topic (a Marvel card should feel like a Marvel movie, a Boston player should get Boston-flavored music).
+We never use the real themes or songs (Marvel, Star Wars, team anthems): they are copyrighted, YouTube Content ID would claim or mute the video and block ad revenue. Instead `music.py` has original styles in the FEEL of a topic. Melodies are generated, never copied; never try to imitate a specific theme.
+
+| `music_style` | Feel | Use for |
+|---|---|---|
+| `hero` | superhero blockbuster: brass, driving strings, timpani | Marvel, DC, superhero cards |
+| `space` | space opera: choir, low strings, timpani | Star Wars, sci-fi |
+| `celtic` | Celtic punk / pub: fiddle, tin whistle, bodhran, fast drums | Boston teams (Celtics, Red Sox, Patriots, Bruins), Notre Dame, Celtic FC, Irish players |
+| `westcoast` | West Coast G-funk: laid-back drums, deep bass, sliding lead | LA teams (Lakers, Clippers, Dodgers, Rams, Chargers), Bay Area, West Coast players |
+| `latin` | reggaeton / dembow with timbales and piano | Miami teams, Inter Miami, La Liga, Liga MX, Latin American players |
+| `brassband` | New Orleans second line: tuba, horn stabs, snare rolls | Saints, Pelicans, New Orleans players |
+| `soul` | Motown / Philly soul: tambourine, warm keys, strings | Detroit and Philadelphia teams, vintage / throwback cards |
+| `house` | | Chicago teams (Chicago house) |
+| `trap` | | Atlanta, Houston, Memphis |
+| `lofi` | boom-bap | New York / Brooklyn |
+| `cinematic` | | records, historic sales, Premier League / Champions League drama |
+
+Pick the theme when the card has a clear one (franchise, team city, league, era); otherwise use the general styles. Variety still wins: never the same style as the previous video, even if the theme matches; use the next-closest style instead.
