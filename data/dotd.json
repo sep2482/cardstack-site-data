@@ -1,17 +1,17 @@
 {
- "updated": "2026-12-21",
+ "updated": "2026-12-22",
  "marketplace": "eBay",
- "name": "JOSH ALLEN",
- "alt": "Josh Allen 2018 Panini Prizm Rookie #205 Raw",
- "sub": "2018 Prizm Rookie #205 · Raw",
+ "name": "VICTOR WEMBANYAMA",
+ "alt": "Victor Wembanyama 2023-24 Panini Prizm Rookie #136 PSA 9",
+ "sub": "2023-24 Prizm Rookie #136 · PSA 9",
  "stats": [
-  {"label": "ASKING PRICE", "value": "$156", "red": true},
-  {"label": "MEDIAN SOLD", "value": "$176", "red": false},
-  {"label": "BELOW MEDIAN", "value": "11.4%", "red": true}
+  {"label": "ASKING PRICE", "value": "$116", "red": true},
+  {"label": "MEDIAN SOLD", "value": "$119", "red": false},
+  {"label": "BELOW MEDIAN", "value": "2.1%", "red": true}
  ],
- "sales": "Last 12 raw sales $139–$250 · Seller accepts offers.",
- "checked": "Checked December 21 · Price and availability may change.",
- "link": "https://www.ebay.com/itm/257907917875?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5339278725&customid=site-dotd&toolid=10001&mkevt=1",
- "image": "https://i.ebayimg.com/images/g/JQUAAeSwBeFrKGMc/s-l500.jpg",
+ "sales": "Median of the last 12 PSA 9 sales · Buy It Now.",
+ "checked": "Checked December 22 · Price and availability may change.",
+ "link": "https://www.ebay.com/itm/880226107634?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5339278725&customid=site-dotd&toolid=10001&mkevt=1",
+ "image": "https://i.ebayimg.com/images/g/CioAAeSwOpprKXUZ/s-l500.jpg",
  "cta": "View the deal on eBay"
 }
