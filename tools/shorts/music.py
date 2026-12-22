@@ -13,7 +13,7 @@ from scipy.signal import butter, sosfilt, lfilter, fftconvolve, sawtooth
 SR = 44100
 STYLES = ["lofi", "trap", "funk", "house", "cinematic", "pop", "afro"]
 # Themed styles: original music in the FEEL of a topic, never a copy of a real theme or song.
-THEMED = ["hero", "space", "celtic", "westcoast", "latin", "brassband", "soul", "anthem", "vegas", "alien", "philly"]
+THEMED = ["hero", "space", "celtic", "westcoast", "latin", "brassband", "soul", "anthem", "vegas", "alien", "philly", "swing50s"]
 ALL_STYLES = STYLES + THEMED
 SCALES = {"minor": [0, 2, 3, 5, 7, 8, 10], "major": [0, 2, 4, 5, 7, 9, 11], "dorian": [0, 2, 3, 5, 7, 9, 10], "phrygian": [0, 1, 3, 5, 7, 8, 10]}
 
@@ -265,6 +265,7 @@ def make_beat(seconds, seed, out_wav, style=None):
         "latin":     dict(bpm=rng.integers(92, 100), scale="minor", swing=0.5, room=1.0),
         "brassband": dict(bpm=rng.integers(100, 112), scale="major", swing=0.6, room=1.4),
         "soul":      dict(bpm=rng.integers(92, 104), scale="major", swing=0.55, room=1.6),
+        "swing50s":  dict(bpm=88, scale="major", swing=0.65, room=1.5),   # 2 steps = 1 beat, so this is 176 bpm
         "philly":    dict(bpm=97, scale="minor", swing=0.57, room=1.5),
         "alien":     dict(bpm=146, scale="phrygian", swing=0.5, room=2.0),
         "vegas":     dict(bpm=128, scale="minor", swing=0.5, room=1.4),
@@ -284,7 +285,7 @@ def make_beat(seconds, seed, out_wav, style=None):
     # a 2-bar motif reused through the track (repetition makes it catchy)
     motif = [(i, int(rng.integers(0, 5))) for i in range(32) if rng.random() < {"lofi": .25, "trap": .3, "funk": .2,
              "house": .22, "cinematic": .5, "pop": .3, "afro": .38, "hero": .35, "space": .22, "celtic": .55,
-             "westcoast": .2, "latin": .3, "brassband": .32, "soul": .22, "anthem": .3, "vegas": .3, "alien": .3, "philly": .3}[style]]
+             "westcoast": .2, "latin": .3, "brassband": .32, "soul": .22, "anthem": .3, "vegas": .3, "alien": .3, "philly": .3, "swing50s": .3}[style]]
     if style == "philly":                                     # written riff over VImaj7-v7-i7-IIImaj7
         prog = [5, 4, 0, 2]
         motif = [(0, 2), (2, 4), (3, 5), (6, 4), (8, 2), (10, 1), (11, 2), (14, 0), (16, 2), (18, 4), (19, 5), (22, 6), (24, 5), (26, 4), (27, 2), (30, 1)]
@@ -483,6 +484,28 @@ def make_beat(seconds, seed, out_wav, style=None):
             if i == 0:                                                                    # low horn blast
                 for q in (0, 7, 12): m.add(np.tanh(3 * brass(hz(root - 12 + q), int(step * 7 * SR), rng, 1500)), pos, .15, 0, .5)
 
+        elif style == "swing50s":    # post-war dance hall big band: walking bass, ride cymbal, sax riff, trumpet shouts
+            me = s // 8; j = s % 8                                                        # measure, swung eighth inside it
+            d2 = [0, 5, 1, 4, 0, 5, 1, 4, 3, 3, 0, 5, 1, 4, 0, 4][me % 16]
+            c6 = [key + SCALES["major"][(d2 + q) % 7] + 12 * ((d2 + q) // 7) for q in (0, 2, 4, 5)]     # sixth chords
+            if j % 2 == 0:
+                nx = [0, 5, 1, 4, 0, 5, 1, 4, 3, 3, 0, 5, 1, 4, 0, 4][(me + 1) % 16]
+                w_ = [c6[0], c6[1], c6[2], key + SCALES["major"][nx] + 1][j // 2] - 12
+                m.add(lp(pluck(hz(w_), int(.5 * SR), rng, .992, .6), 1500), pos, .85)      # walking upright bass
+                m.add(kick(int(.2 * SR), "soft", rng), pos, .28)
+            if j in (0, 2, 3, 4, 6, 7):                                                   # ride: ding, ding-a-ding
+                m.add(hp(rng.uniform(-1, 1, int(.22 * SR)), 6000, 2) * np.exp(-tt(int(.22 * SR)) * 14), pos, .13 if j % 4 == 2 else .09, .35)
+            if j in (2, 6): m.add(clap(int(.2 * SR), rng), pos, .3, -.2, .3); m.add(tambourine(int(.25 * SR), rng), pos, .22, .4, .2)
+            if me % 4 == 3 and j >= 4: m.add(snare(int(.16 * SR), rng, 210, 8000), pos, .22 + .06 * (j - 4), 0, .3)
+            if j in (2, 6) or j == 7 and me % 2:                                          # piano comping
+                for q, mi in enumerate(c6): m.add(piano(hz(mi + 12), int(.22 * SR)), pos, .13, -.4 + .15 * q, .25)
+            if me % 4 in (1, 3) and j in (0, 3, 6):                                       # trumpet section shouts
+                for q, mi in enumerate(c6): m.add(brass(hz(mi + 12), int((.3 if j == 6 else .16) * SR), rng, 4200), pos, .17, -.3 + .2 * q, .35)
+            riff = {0: [(0, 2), (1, 3), (2, 4), (5, 3), (6, 2)], 1: [(4, 2), (5, 3)], 2: [(0, 4), (1, 3), (2, 2), (5, 1), (6, 2)], 3: []}[me % 4]
+            for (rj, ri) in riff:                                                         # sax section riff
+                if rj == j:
+                    mi = (c6 + [c6[0] + 12])[ri] + 12
+                    for det, pn in ((0, -.2), (-12, .2)): m.add(brass(hz(mi + det), int(.24 * SR), rng, 2300), pos, .3, pn, .35)
         elif style == "philly":      # early-2000s hip-hop drums and plucks + new-school R&B keys, 808 and vocal pads
             if i in (0, 3, 10) or (i == 7 and bar % 2): m.add(kick(int(.3 * SR), "punch", rng), pos, .8)
             if i in (4, 12): m.add(snare(int(.28 * SR), rng, 195, 9000), pos, .6, 0, .25); m.add(clap(int(.25 * SR), rng), pos, .4, .1, .3)
@@ -503,7 +526,7 @@ def make_beat(seconds, seed, out_wav, style=None):
         if bar >= 1:
             for (ms, idx) in motif:
                 if ms == (s % 32):
-                    if style == "alien": continue
+                    if style in ("alien", "swing50s"): continue
                     pitch = ch[idx % 4] + 12 * (1 + idx // 4) + 12
                     voice = {"lofi": lambda f: epiano(f, int(.5 * SR)),
                              "trap": lambda f: lp(pluck(f, int(.7 * SR), rng, .996, .5), 3500),
