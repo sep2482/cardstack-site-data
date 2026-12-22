@@ -13,7 +13,7 @@ from scipy.signal import butter, sosfilt, lfilter, fftconvolve, sawtooth
 SR = 44100
 STYLES = ["lofi", "trap", "funk", "house", "cinematic", "pop", "afro"]
 # Themed styles: original music in the FEEL of a topic, never a copy of a real theme or song.
-THEMED = ["hero", "space", "celtic", "westcoast", "latin", "brassband", "soul"]
+THEMED = ["hero", "space", "celtic", "westcoast", "latin", "brassband", "soul", "anthem", "vegas"]
 ALL_STYLES = STYLES + THEMED
 SCALES = {"minor": [0, 2, 3, 5, 7, 8, 10], "major": [0, 2, 4, 5, 7, 9, 11], "dorian": [0, 2, 3, 5, 7, 9, 10]}
 
@@ -264,6 +264,8 @@ def make_beat(seconds, seed, out_wav, style=None):
         "latin":     dict(bpm=rng.integers(92, 100), scale="minor", swing=0.5, room=1.0),
         "brassband": dict(bpm=rng.integers(100, 112), scale="major", swing=0.6, room=1.4),
         "soul":      dict(bpm=rng.integers(92, 104), scale="major", swing=0.55, room=1.6),
+        "vegas":     dict(bpm=128, scale="minor", swing=0.5, room=1.4),
+        "anthem":    dict(bpm=rng.integers(124, 130), scale="major", swing=0.5, room=1.5),
     }[style]
     bpm = int(cfg["bpm"]); scale = str(cfg["scale"]); swing = cfg["swing"]
     step = 60 / bpm / 4
@@ -279,7 +281,14 @@ def make_beat(seconds, seed, out_wav, style=None):
     # a 2-bar motif reused through the track (repetition makes it catchy)
     motif = [(i, int(rng.integers(0, 5))) for i in range(32) if rng.random() < {"lofi": .25, "trap": .3, "funk": .2,
              "house": .22, "cinematic": .5, "pop": .3, "afro": .38, "hero": .35, "space": .22, "celtic": .55,
-             "westcoast": .2, "latin": .3, "brassband": .32, "soul": .22}[style]]
+             "westcoast": .2, "latin": .3, "brassband": .32, "soul": .22, "anthem": .3, "vegas": .3}[style]]
+    pump = Mix(n, rng)                                        # synth bus that ducks under each kick (vegas)
+    if style == "vegas":                                      # written festival hook over i-VI-III-VII
+        prog = [0, 5, 2, 6]
+        motif = [(0, 4), (3, 4), (6, 2), (8, 4), (11, 5), (14, 4), (16, 2), (19, 2), (22, 1), (24, 2), (27, 4), (30, 5)]
+    if style == "anthem":                                     # written victory hook over I-V-vi-IV
+        prog = [0, 4, 5, 3]
+        motif = [(0, 2), (3, 2), (6, 4), (8, 2), (12, 1), (14, 2), (16, 4), (19, 4), (22, 2), (24, 1), (28, 2), (30, 4)]
     roll_bar = int(rng.integers(1, 4))
 
     for s in range(steps):
@@ -418,6 +427,39 @@ def make_beat(seconds, seed, out_wav, style=None):
             if i == 0 and bar % 2 == 0:
                 for mi in ch[:3]: m.add(strings(hz(mi + 24), int(32 * step * SR), rng, 3200), pos, .07, .3, .7)
 
+        elif style == "anthem":      # championship / arena: four on the floor, claps, horn hits, big piano, bright and fast
+            if i % 4 == 0: m.add(kick(int(.3 * SR), "punch", rng), pos, .85)
+            if i in (4, 12): m.add(clap(int(.3 * SR), rng), pos, .6, 0, .35); m.add(snare(int(.25 * SR), rng, 200, 8000), pos, .35, 0, .3)
+            if i % 4 == 2: m.add(hat(int(.2 * SR), rng, True), pos, .13, .3)
+            m.add(tambourine(int(.06 * SR), rng), pos, .07 if i % 2 else .1, -.4)
+            if bar % 4 == 3 and i >= 12: m.add(snare(int(.15 * SR), rng, 200, 8000), pos, .2 + .08 * (i - 12), 0, .3)
+            if i % 2 == 0: m.add(sub(hz(root - 12 + (12 if i % 8 == 6 else 0)), int(step * 1.7 * SR), 1.6), pos, .42)
+            if i in (0, 3, 6, 8, 11, 14):
+                for k, mi in enumerate(ch[:3] + [ch[0] + 12]): m.add(piano(hz(mi + 12), int(3 * step * SR)), pos, .13, -.3 + .2 * k, .3)
+            if i in (0, 6):
+                for k, mi in enumerate(ch[:3]): m.add(brass(hz(mi + 12), int(step * (5 if i == 0 else 2) * SR), rng, 3000), pos, .17, -.3 + .3 * k, .4)
+
+        elif style == "vegas":       # Las Vegas club night: big-room drop, two-bar build with riser, second drop
+            build = bar % 8 in (6, 7)
+            if not build:
+                if i % 4 == 0: m.add(kick(int(.32 * SR), "punch", rng), pos, .8)
+                if i in (4, 12): m.add(clap(int(.3 * SR), rng), pos, .75, 0, .35)
+                if i % 4 == 2: m.add(hat(int(.2 * SR), rng, True), pos, .2, .25)
+                if i % 2: m.add(shaker(int(.05 * SR), rng), pos, .1, -.35)
+                if i % 4: pump.add(b808(hz(root - 12), int(step * 1.1 * SR)), pos, .24)         # rolling offbeat bass
+                if i in (0, 3, 6, 10, 12):
+                    for k, mi in enumerate(ch[:3] + [ch[0] + 12]):
+                        for d in (-.4, .4): pump.add(strings(hz(mi + 12) * (1 + d * .006), int(step * 2.2 * SR), rng, 6500, .005), pos, .34, d, .3)
+                if i == 0 and bar % 8 == 0: m.add(hp(rng.standard_normal(int(1.6 * SR)), 3500) * np.exp(-tt(int(1.6 * SR)) * 2.5), pos, .12, 0, .5)
+            else:
+                g = ((bar % 8 - 6) * 16 + i) / 32
+                if i % 4 == 0 or bar % 8 == 7 and (i % 2 == 0 or i >= 8):
+                    m.add(snare(int(.15 * SR), rng, 190 + 120 * g, 8000), pos, .25 + .4 * g, 0, .3)
+                if i == 0:
+                    for k, mi in enumerate(ch[:3]): m.add(strings(hz(mi + 12), bar_n, rng, 3500 + 3000 * g, .05), pos, .18, -.4 + .4 * k, .5)
+                    if bar % 8 == 6:
+                        rn = int(32 * step * SR); m.add(hp(rng.standard_normal(rn), 2500) * np.linspace(0, 1, rn) ** 2, pos, .11, 0, .3)
+
         # lead motif (from bar 2 so the hook text lands first, then the tune comes in)
         if bar >= 1:
             for (ms, idx) in motif:
@@ -436,10 +478,15 @@ def make_beat(seconds, seed, out_wav, style=None):
                              "westcoast": lambda f: glide_lead(f, int(.6 * SR), f * 0.94),
                              "latin": lambda f: lp(pluck(f, int(.5 * SR), rng, .993, .8), 5000),
                              "brassband": lambda f: brass(f, int(.3 * SR), rng, 3000),
-                             "soul": lambda f: organ(f, int(.4 * SR))}[style]
+                             "soul": lambda f: organ(f, int(.4 * SR)),
+                             "vegas": lambda f: strings(f, int(.24 * SR), rng, 7500, .004) * 5,
+                             "anthem": lambda f: brass(f / 2, int(.32 * SR), rng, 3600) * 1.5}[style]
                     m.add(voice(hz(pitch)), pos, .16, .25, .5)
 
     out = m.render(cfg["room"])
+    if style == "vegas":                                      # side-chain pump
+        ph = (tt(n) % (4 * step)) / (4 * step)
+        out += pump.render(cfg["room"]) * (0.15 + 0.85 * np.clip(ph / 0.45, 0, 1) ** 1.3)[:, None]
     out = hp(out.T, 30).T                                     # clean rumble
     if style == "lofi":                                       # dusty tape tone + soft vinyl crackle
         out = lp(out.T, 4200).T

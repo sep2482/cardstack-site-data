@@ -63,3 +63,9 @@ PNG cut-outs with transparency (e.g. a pack) keep their outline. Always look at 
 - `"credit"` on a hook prints the photographer line at the top of the opening. `"source"` on a scene overrides the script-wide source line. CC BY photos need both, plus the credit and license link in the caption.
 - `"over"` on a hook lays a full-frame cut-out PNG in front of the moving background, rising in over the first half second.
 - `"layers"` + `"panels"` on a hook builds a collage opening from cut-outs.
+
+## Upbeat by default (Dec 22, 2026)
+Sean: slow, sad music makes viewers move on. Champions, awards and rookies get high-energy tracks. Never use `lofi` for a player or hype video.
+
+- `anthem` (124-129 bpm, major, horns, claps, piano): titles, MVPs, awards.
+- `vegas` (128 bpm club drop, build, second drop): Raiders, Las Vegas, young-crowd party energy.
