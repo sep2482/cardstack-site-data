@@ -69,3 +69,5 @@ Sean: slow, sad music makes viewers move on. Champions, awards and rookies get h
 
 - `anthem` (124-129 bpm, major, horns, claps, piano): titles, MVPs, awards.
 - `vegas` (128 bpm club drop, build, second drop): Raiders, Las Vegas, young-crowd party energy.
+- `alien` (146 bpm, dark 808s, stalking strings, theremin lead): Wembanyama, revenge and villain stories.
+- `philly` (97 bpm, early-2000s hip-hop drums and plucks + new-school R&B keys and pads): LeBron as a 76er, Philadelphia.

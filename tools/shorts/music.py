@@ -13,9 +13,9 @@ from scipy.signal import butter, sosfilt, lfilter, fftconvolve, sawtooth
 SR = 44100
 STYLES = ["lofi", "trap", "funk", "house", "cinematic", "pop", "afro"]
 # Themed styles: original music in the FEEL of a topic, never a copy of a real theme or song.
-THEMED = ["hero", "space", "celtic", "westcoast", "latin", "brassband", "soul", "anthem", "vegas"]
+THEMED = ["hero", "space", "celtic", "westcoast", "latin", "brassband", "soul", "anthem", "vegas", "alien", "philly"]
 ALL_STYLES = STYLES + THEMED
-SCALES = {"minor": [0, 2, 3, 5, 7, 8, 10], "major": [0, 2, 4, 5, 7, 9, 11], "dorian": [0, 2, 3, 5, 7, 9, 10]}
+SCALES = {"minor": [0, 2, 3, 5, 7, 8, 10], "major": [0, 2, 4, 5, 7, 9, 11], "dorian": [0, 2, 3, 5, 7, 9, 10], "phrygian": [0, 1, 3, 5, 7, 8, 10]}
 
 
 def hz(m):
@@ -219,6 +219,7 @@ PROGS = {
     "minor": [[0, 5, 2, 6], [0, 3, 5, 4], [0, 5, 3, 4], [5, 3, 0, 4], [0, 6, 5, 6]],
     "major": [[0, 4, 5, 3], [0, 5, 3, 4], [3, 4, 0, 5], [0, 3, 4, 4], [5, 3, 0, 4]],
     "dorian": [[0, 3, 0, 3], [0, 6, 3, 4], [1, 4, 0, 0]],
+    "phrygian": [[0, 0, 1, 5]],
 }
 
 
@@ -264,6 +265,8 @@ def make_beat(seconds, seed, out_wav, style=None):
         "latin":     dict(bpm=rng.integers(92, 100), scale="minor", swing=0.5, room=1.0),
         "brassband": dict(bpm=rng.integers(100, 112), scale="major", swing=0.6, room=1.4),
         "soul":      dict(bpm=rng.integers(92, 104), scale="major", swing=0.55, room=1.6),
+        "philly":    dict(bpm=97, scale="minor", swing=0.57, room=1.5),
+        "alien":     dict(bpm=146, scale="phrygian", swing=0.5, room=2.0),
         "vegas":     dict(bpm=128, scale="minor", swing=0.5, room=1.4),
         "anthem":    dict(bpm=rng.integers(124, 130), scale="major", swing=0.5, room=1.5),
     }[style]
@@ -281,7 +284,10 @@ def make_beat(seconds, seed, out_wav, style=None):
     # a 2-bar motif reused through the track (repetition makes it catchy)
     motif = [(i, int(rng.integers(0, 5))) for i in range(32) if rng.random() < {"lofi": .25, "trap": .3, "funk": .2,
              "house": .22, "cinematic": .5, "pop": .3, "afro": .38, "hero": .35, "space": .22, "celtic": .55,
-             "westcoast": .2, "latin": .3, "brassband": .32, "soul": .22, "anthem": .3, "vegas": .3}[style]]
+             "westcoast": .2, "latin": .3, "brassband": .32, "soul": .22, "anthem": .3, "vegas": .3, "alien": .3, "philly": .3}[style]]
+    if style == "philly":                                     # written riff over VImaj7-v7-i7-IIImaj7
+        prog = [5, 4, 0, 2]
+        motif = [(0, 2), (2, 4), (3, 5), (6, 4), (8, 2), (10, 1), (11, 2), (14, 0), (16, 2), (18, 4), (19, 5), (22, 6), (24, 5), (26, 4), (27, 2), (30, 1)]
     pump = Mix(n, rng)                                        # synth bus that ducks under each kick (vegas)
     if style == "vegas":                                      # written festival hook over i-VI-III-VII
         prog = [0, 5, 2, 6]
@@ -460,10 +466,44 @@ def make_beat(seconds, seed, out_wav, style=None):
                     if bar % 8 == 6:
                         rn = int(32 * step * SR); m.add(hp(rng.standard_normal(rn), 2500) * np.linspace(0, 1, rn) ** 2, pos, .11, 0, .3)
 
+        elif style == "alien":       # invasion / revenge: distorted 808s, stalking strings, low horn blasts, theremin lead
+            if s == 0:                                                                    # landing sweep
+                k_ = int(.9 * SR); t_ = tt(k_); f_ = 1500 * np.exp(-t_ * 3.2) + 90 + 60 * np.sin(2 * np.pi * 11 * t_)
+                m.add(np.sin(2 * np.pi * np.cumsum(f_) / SR) * np.exp(-t_ * 2.2), pos, .4, 0, .7)
+            if i in (0, 6, 11) or (i == 14 and bar % 2):
+                m.add(np.tanh(2.5 * b808(hz(root - 24 + 12), int(.55 * SR), hz(root - 5) if i == 11 else None)), pos, .34)
+                m.add(kick(int(.25 * SR), "punch", rng), pos, .7)
+            if i == 8: m.add(clap(int(.35 * SR), rng), pos, .8, 0, .5); m.add(snare(int(.3 * SR), rng, 175, 7000), pos, .55, 0, .4)
+            if i % 2 == 0: m.add(hat(int(.05 * SR), rng), pos, .17, .25)
+            if bar % 2 and i >= 12:
+                for q in range(3): m.add(hat(int(.04 * SR), rng), pos + int(q * step / 3 * SR), .13, -.25)
+            if i % 2 == 0:                                                                # stalking string ostinato
+                o = [0, 0, 1, 0, 7, 0, 1, 0][i // 2]
+                for d in (-.35, .35): m.add(strings(hz(key + 12 + o), int(step * 1.6 * SR), rng, 4200, .006), pos, .24, d, .25)
+            if i == 0:                                                                    # low horn blast
+                for q in (0, 7, 12): m.add(np.tanh(3 * brass(hz(root - 12 + q), int(step * 7 * SR), rng, 1500)), pos, .15, 0, .5)
+
+        elif style == "philly":      # early-2000s hip-hop drums and plucks + new-school R&B keys, 808 and vocal pads
+            if i in (0, 3, 10) or (i == 7 and bar % 2): m.add(kick(int(.3 * SR), "punch", rng), pos, .8)
+            if i in (4, 12): m.add(snare(int(.28 * SR), rng, 195, 9000), pos, .6, 0, .25); m.add(clap(int(.25 * SR), rng), pos, .4, .1, .3)
+            if i == 15 and bar % 2: m.add(snare(int(.12 * SR), rng, 210, 8000), pos, .22, 0, .2)
+            if i % 2 == 0 or i in (7, 13): m.add(hat(int(.06 * SR), rng, open_=(i == 14)), pos, .2 if i % 4 == 2 else .14, .3)
+            if i == 9 and bar % 2 == 0:
+                for q in range(4): m.add(hat(int(.03 * SR), rng), pos + int(q * step / 4 * SR), .1 + .02 * q, -.3)
+            if i in (0, 10) or (i == 6 and bar % 2): m.add(b808(hz(root - 12), int(step * (5 if i == 0 else 3) * SR)), pos, .4)
+            if i in (0, 3, 8, 11):
+                for k, mi in enumerate(ch + [ch[2] + 12]):
+                    m.add(epiano(hz(mi + 12), int(step * (3 if i in (0, 8) else 4) * SR)), pos + int(k * .006 * SR), .13, -.4 + .2 * k, .35)
+            if i == 0:
+                for k, mi in enumerate(ch[1:4]): m.add(choir(hz(mi + 12), bar_n, rng), pos, .13, -.6 + .6 * k, .6)
+            if i in (6, 14):                                                              # string stabs
+                for mi in ch[:3]: m.add(strings(hz(mi + 24), int(step * 1.2 * SR), rng, 5000, .006), pos, .13, .35, .35)
+
         # lead motif (from bar 2 so the hook text lands first, then the tune comes in)
         if bar >= 1:
             for (ms, idx) in motif:
                 if ms == (s % 32):
+                    if style == "alien": continue
                     pitch = ch[idx % 4] + 12 * (1 + idx // 4) + 12
                     voice = {"lofi": lambda f: epiano(f, int(.5 * SR)),
                              "trap": lambda f: lp(pluck(f, int(.7 * SR), rng, .996, .5), 3500),
@@ -479,10 +519,24 @@ def make_beat(seconds, seed, out_wav, style=None):
                              "latin": lambda f: lp(pluck(f, int(.5 * SR), rng, .993, .8), 5000),
                              "brassband": lambda f: brass(f, int(.3 * SR), rng, 3000),
                              "soul": lambda f: organ(f, int(.4 * SR)),
+                             "philly": lambda f: hp(pluck(f, int(.45 * SR), rng, .992, 1.0), 250) * 3,
+                             "alien": lambda f: None,
                              "vegas": lambda f: strings(f, int(.24 * SR), rng, 7500, .004) * 5,
                              "anthem": lambda f: brass(f / 2, int(.32 * SR), rng, 3600) * 1.5}[style]
                     m.add(voice(hz(pitch)), pos, .16, .25, .5)
 
+    if style == "alien":                                      # one continuous gliding theremin line over the whole track
+        notes = [(0, 19, 6), (6, 20, 2), (8, 19, 4), (12, 15, 4), (16, 13, 6), (22, 15, 2), (24, 12, 8),
+                 (32, 19, 6), (38, 20, 2), (40, 24, 8), (48, 25, 6), (54, 24, 2), (56, 19, 8)]      # step, semitones, length
+        p = np.full(n, hz(key + 12 + 19.0)); a = np.zeros(n); loop = 64
+        for rep in range(steps // loop + 1):
+            for (st_, sm, ln) in notes:
+                a0 = int((st_ + rep * loop + 16) * step * SR); a1 = min(n, a0 + int(ln * step * SR))
+                if a0 < n: p[a0:a1] = hz(key + 12 + sm); a[a0:a1] = 1; a[max(a0, a1 - int(.03 * SR)):a1] = .35
+        g = np.exp(-1 / (.045 * SR)); p = lfilter([1 - g], [1, -g], p - p[0]) + p[0]                 # portamento
+        g = np.exp(-1 / (.02 * SR)); a = lfilter([1 - g], [1, -g], a)
+        ph = 2 * np.pi * np.cumsum(p * (1 + .018 * np.sin(2 * np.pi * 6.2 * tt(n)))) / SR
+        m.add((np.sin(ph) + .35 * np.sin(2 * ph) + .15 * np.sin(3 * ph)) * a, 0, .3, .1, .6)
     out = m.render(cfg["room"])
     if style == "vegas":                                      # side-chain pump
         ph = (tt(n) % (4 * step)) / (4 * step)
