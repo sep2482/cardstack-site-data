@@ -175,12 +175,37 @@ def card_bg(src, bright=0.55):
     im = im.crop((x, y, x + W // 8, y + H // 8)).resize((W, H), Image.BICUBIC)
     return im.point(lambda v: int(min(255, v * bright)))
 
+def draw_collage(img, h, t):
+    """Original collage opening: slanted colour panels plus cut-out layers that slide in and keep drifting."""
+    p = ease(t / 0.5); d = ImageDraw.Draw(img); n = len(h["panels"]); w = W / n; s = 150
+    for i, c in enumerate(h["panels"]):
+        o = (1 - p) * (90 if i % 2 else -90) + t * (6 if i % 2 else -6)
+        x0 = -s - 260 if i == 0 else i * w - s / 2 + o; x1 = W + s + 260
+        d.polygon([(x0 + s, 0), (x1 + s, 0), (x1, H), (x0, H)], fill=tuple(c))
+        if i: d.line([(x0 + s, 0), (x0, H)], fill=WHITE, width=12)
+    for k, L in enumerate(h["layers"]):
+        key = ("layer", L["src"], L["h"], L.get("rotate", 0))
+        if key not in _IMG:
+            im = Image.open(L["src"]).convert("RGBA")
+            if L.get("frame"): im = im.resize((int(im.width * L["h"] / im.height), L["h"]), Image.LANCZOS); b = Image.new("RGBA", (im.width + 20, im.height + 20), (*WHITE, 255)); b.paste(im, (10, 10)); im = b
+            else:
+                im = im.resize((int(im.width * L["h"] / im.height), L["h"]), Image.LANCZOS)
+                pad = Image.new("RGBA", (im.width + 24, im.height + 24)); pad.paste(im, (12, 12))
+                edge = pad.getchannel("A").filter(ImageFilter.MaxFilter(13)).filter(ImageFilter.GaussianBlur(1))
+                b = Image.new("RGBA", pad.size, (*WHITE, 255)); b.putalpha(edge); im = Image.alpha_composite(b, pad)
+            if L.get("rotate"): im = im.rotate(L["rotate"], expand=True, resample=Image.BICUBIC)
+            _IMG[key] = im
+        im = _IMG[key]; dx, dy = L.get("from", [0, 200]); z = 1 + 0.02 * t
+        im = im.resize((int(im.width * z), int(im.height * z)), Image.BILINEAR)
+        x = int(L["at"][0] + dx * (1 - p) - im.width / 2); y = int(L["at"][1] + dy * (1 - p) - (z - 1) * 0.3 * im.height)
+        img.paste(im, (x, y), im)
+    if "floor" not in _IMG:  # fade the lower part so cut-out edges never show
+        g = Image.new("L", (1, H)); g.putdata([int(255 * max(0, min(1, (y - 1080) / 330))) for y in range(H)]); _IMG["floor"] = g.resize((W, H))
+    img.paste(BG, (0, 0, W, H), mask=_IMG["floor"])
+
 HOOK_Y = 930  # centre of the opening words
-def draw_hook(img, sc, t):
-    """Opening scene (Sean, Dec 21, 2026): full-screen card already moving at frame 0, a fast zoom in the first 0.5 s,
-    3-5 huge centred words at second 0, supporting stat ~2 s later."""
-    h = sc["hook"]; key = ("hook", h["src"])
-    if len(h["text"].split()) > 5: raise ValueError("hook text must be 5 words or fewer")
+def draw_photo(img, h, t):
+    key = ("hook", h["src"])
     if key not in _IMG: _IMG[key] = Image.open(h["src"]).convert("RGB")
     im = _IMG[key]; fx, fy = h.get("focus", [0.5, 0.35]); z0, z1 = h.get("zoom", [1.0, 1.7])
     base = max(W / im.width, H / im.height)
@@ -192,6 +217,18 @@ def draw_hook(img, sc, t):
     hw, hh = W / 2 / z, H / 2 / z
     cx = min(max(cx, hw), im.width - hw); cy = min(max(cy, hh), im.height - hh)
     img.paste(im.resize((W, H), Image.BICUBIC, box=(cx - hw, cy - hh, cx + hw, cy + hh)))
+
+def draw_hook(img, sc, t):
+    """Opening scene (Sean, Dec 21, 2026): full-screen card already moving at frame 0, a fast zoom in the first 0.5 s,
+    3-5 huge centred words at second 0, supporting stat ~2 s later."""
+    h = sc["hook"]
+    if len(h["text"].split()) > 5: raise ValueError("hook text must be 5 words or fewer")
+    if h.get("layers"): draw_collage(img, h, t)
+    else: draw_photo(img, h, t)
+    if h.get("over"):  # full-frame cut-out that rises in front of the moving background
+        if h["over"] not in _IMG: _IMG[h["over"]] = Image.open(h["over"]).convert("RGBA")
+        o = _IMG[h["over"]]; q = ease(t / 0.45); z = 1 + 0.012 * t
+        b = o.resize((int(W * z), int(H * z)), Image.BILINEAR); img.paste(b, (int((W - b.width) / 2), int((1 - q) * 130 - (z - 1) * 0.2 * H)), b)
     if "shade" not in _IMG:
         g = Image.new("L", (1, H)); g.putdata([int(150 * math.exp(-((y - 1030) / 330) ** 2)) for y in range(H)]); _IMG["shade"] = g.resize((W, H))
     img.paste((0, 0, 0), (0, 0, W, H), mask=_IMG["shade"])
@@ -202,6 +239,8 @@ def draw_hook(img, sc, t):
     y = HOOK_Y + 80 - lh * len(lines) / 2
     for i, ln in enumerate(lines):
         d.text((W / 2, y + lh * (i + .5)), ln, font=f, fill=RED if i in red else WHITE, anchor="mm", stroke_width=max(8, fs // 13), stroke_fill=(0, 0, 0))
+    if h.get("credit"):  # photographer credit, required by CC BY
+        d.text((SAFE_X0, 118), h["credit"], font=font("body", 26), fill=WHITE, stroke_width=3, stroke_fill=(0, 0, 0))
     if h.get("stat") and t >= h.get("stat_at", 1.9):
         q = ease((t - h.get("stat_at", 1.9)) / 0.3); sf = font("bold", h.get("stat_size", 58)); sl = wrap(d, h["stat"], sf, CW - 60)
         sh = int(h.get("stat_size", 58) * 1.25); w = max(d.textlength(l, font=sf) for l in sl); y1 = y + lh * len(lines) + 40 + int((1 - q) * 60)
@@ -233,7 +272,8 @@ def render(script, out):
         d.text((SAFE_X0, 165), "THE CARD STACK", font=font("black", 40), fill=WHITE)
         d.rectangle([SAFE_X0, 219, SAFE_X0 + 110, 226], fill=RED)
         if script.get("tag"): d.text((SAFE_X1 - d.textlength(script["tag"], font=font("bold", 30)), 172), script["tag"], font=font("bold", 30), fill=WHITE if sc.get("_cardbg") else RED)
-        if script.get("source"): d.text((SAFE_X0, 244), script["source"], font=font("body", 24), fill=(215, 215, 220) if sc.get("_cardbg") else (125, 125, 132))
+        src_line = sc.get("source", script.get("source"))
+        if src_line: d.text((SAFE_X0, 244), src_line, font=font("body", 24), fill=(215, 215, 220) if sc.get("_cardbg") else (125, 125, 132))
         draw_scene(img, d, sc, t, idx)
         ft = script.get("footer", "cardstackdeals.com")
         d.text((CX - d.textlength(ft, font=font("bold", 36)) / 2, SAFE_Y1 + 10), ft, font=font("bold", 36), fill=WHITE if sc.get("_cardbg") else GREY)

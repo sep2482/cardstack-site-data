@@ -58,3 +58,8 @@ First scene: `{"dur": 3.5, "hook": {"src": "img/x.png", "text": "ONLY ONE EXISTS
 The card fills the screen and zooms fast onto `focus` (face, number or patch, as fractions of the image) while the words punch in; `stat` appears at 1.9 s (`stat_at`). More than 5 words raises an error.
 Set `"bg": "card"` at the top level so later scenes use a blurred, colourful background made from the card instead of flat black.
 PNG cut-outs with transparency (e.g. a pack) keep their outline. Always look at the frames at 0, 0.5 and 2 s and at every price before uploading.
+
+## Player photos and credits (Dec 22, 2026)
+- `"credit"` on a hook prints the photographer line at the top of the opening. `"source"` on a scene overrides the script-wide source line. CC BY photos need both, plus the credit and license link in the caption.
+- `"over"` on a hook lays a full-frame cut-out PNG in front of the moving background, rising in over the first half second.
+- `"layers"` + `"panels"` on a hook builds a collage opening from cut-outs.
