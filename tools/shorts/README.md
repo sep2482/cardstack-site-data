@@ -51,3 +51,10 @@ We never use the real themes or songs (Marvel, Star Wars, team anthems): they ar
 | `cinematic` | | records, historic sales, Premier League / Champions League drama |
 
 Pick the theme when the card has a clear one (franchise, team city, league, era); otherwise use the general styles. Variety still wins: never the same style as the previous video, even if the theme matches; use the next-closest style instead.
+
+## Opening scene (Dec 21, 2026) - required first scene of every video
+Sean's rule: motion and shock in the first 0.5 s, 3-5 huge centred words at second 0, stats about 2 s later. Never open on a still card over a dark background.
+First scene: `{"dur": 3.5, "hook": {"src": "img/x.png", "text": "ONLY ONE EXISTS", "lines": ["ONLY ONE", "EXISTS"], "red": [0], "stat": "Doctor Doom 1-of-1", "focus": [0.5, 0.21]}}`
+The card fills the screen and zooms fast onto `focus` (face, number or patch, as fractions of the image) while the words punch in; `stat` appears at 1.9 s (`stat_at`). More than 5 words raises an error.
+Set `"bg": "card"` at the top level so later scenes use a blurred, colourful background made from the card instead of flat black.
+PNG cut-outs with transparency (e.g. a pack) keep their outline. Always look at the frames at 0, 0.5 and 2 s and at every price before uploading.
