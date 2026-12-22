@@ -236,7 +236,7 @@ def draw_hook(img, sc, t):
     lines = h.get("lines") or wrap(d, h["text"], font("black", size), CW + 60)
     while size > 90 and max(d.textlength(l, font=font("black", size)) for l in lines) > CW + 60: size -= 4
     punch = 1 + 0.10 * (1 - ease(t / 0.22)); fs = int(size * punch); f = font("black", fs); lh = int(size * 1.04)
-    y = HOOK_Y + 80 - lh * len(lines) / 2
+    y = h.get("y", HOOK_Y + 80) - lh * len(lines) / 2
     for i, ln in enumerate(lines):
         d.text((W / 2, y + lh * (i + .5)), ln, font=f, fill=RED if i in red else WHITE, anchor="mm", stroke_width=max(8, fs // 13), stroke_fill=(0, 0, 0))
     if h.get("credit"):  # photographer credit, required by CC BY
