@@ -72,3 +72,21 @@ Sean: slow, sad music makes viewers move on. Champions, awards and rookies get h
 - `alien` (146 bpm, dark 808s, stalking strings, theremin lead): Wembanyama, revenge and villain stories.
 - `philly` (97 bpm, early-2000s hip-hop drums and plucks + new-school R&B keys and pads): LeBron as a 76er, Philadelphia.
 - `swing50s` (176 bpm post-war big band: walking bass, ride, sax riff, trumpet shouts): vintage baseball, 1940s-50s legends.
+
+## Story-first format: use `story.py` for every Short (Dec 22, 2026)
+Sean: the hooks were not holding viewers past 5-10 seconds. YouTube Studio agreed: Doom 61% swiped away / 41.8% viewed, Jordan 61% / 83%, Flagg 79% / 54%.
+Ask Studio's diagnosis: static card template, website address and slow-fading text in the first 3 seconds; the story came too late.
+
+    python3 story.py examples/story.json out.mp4            # add --stills for a contact sheet (out = .jpg)
+
+Rules:
+- Open on the person or subject, full screen, no card template and no website address. First line = tension or stakes, 3-6 words, complete on frame 0.
+- By about 3-8 seconds say why it matters now (game day, release day, recent sale).
+- About 10 seconds of story before the first clear card. A blurred card can tease it. End the story on a question the card answers.
+- New picture and new line every 1.5-2.5 seconds, a whole number of music beats (`unit`, `n`). Transitions rotate: whip, punch, flash, up.
+- After the reveal keep the pace: label close-up, price, detail, then one easy question. Website address on the last beat only.
+- Length 31-35 seconds until the channel holds viewers (Sean wants 31-60; Ask Studio advised under 30 for now). Never pad.
+- Use Topps NOW photos cropped out of the card for story beats (`box`), whole cards (`card: true`) after the reveal.
+- Every claim still needs a source; sold prices only. Photo credits on screen and in captions.
+- Use our own track on Instagram too (audio null): the cuts are timed to it.
+- Review each Short's "Stayed to watch" and "Average percentage viewed" in YouTube Studio a day later and adjust.
