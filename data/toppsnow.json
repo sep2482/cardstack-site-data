@@ -1,139 +1,133 @@
 {
- "checked": "Monday, December 21 at 12:40 PM ET",
- "sections": [
-  {
-   "title": "$11.99: Chance at an autograph",
-   "note": "Each order gets the base card, with a chance at numbered parallels or an autograph. Any extra card replaces the base card, and autos aren't guaranteed.",
-   "groups": [
+  "checked": "Thursday, December 24 at 4:18 PM ET",
+  "sections": [
     {
-     "heading": "",
-     "cards": [
-      {
-       "name": "Kimi Antonelli - 2026 Formula 1 Topps NOW, Card 87. Ends today, Monday, Dec 21.",
-       "url": "https://www.topps.com/products/kimi-antonelli-2026-formula-1-r-topps-now-r-card-87",
-       "why": "Antonelli collects the 2026 FIA Formula 1 Drivers’ Championship trophy. A world champion card with a chance at his autograph."
-      }
-     ]
+      "title": "$11.99: Chance at an autograph",
+      "note": "Each order gets the base card, with a chance at numbered parallels or an autograph. Any extra card replaces the base card, and autos aren't guaranteed.",
+      "groups": [
+        {
+          "heading": "Women's college basketball, available until Friday, Dec 25",
+          "cards": [
+            {
+              "name": "JuJu Watkins - 2026-27 Bowman U NOW Basketball, Card 45",
+              "url": "https://www.topps.com/products/juju-watkins-2026-27-bowman-u-now-r-basketball-card-45",
+              "why": "The fastest player in USC program history to reach 2,000 points."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "$8.99: Big names",
+      "note": "Base card with a chance at numbered parallels, down to a 1/1. Buying in bulk lowers the price per card.",
+      "groups": [
+        {
+          "heading": "NBA, available until Friday, Dec 25",
+          "cards": [
+            {
+              "name": "AJ Dybantsa - 2026-27 NBA Topps NOW, Card 156",
+              "url": "https://www.topps.com/products/aj-dybantsa-2026-27-nba-topps-now-r-card-156",
+              "why": "Rookie card. His third 20/5/5 game sets a Wizards record for a teenager."
+            }
+          ]
+        },
+        {
+          "heading": "NBA, available until Saturday, Dec 26",
+          "cards": [
+            {
+              "name": "Stephen Curry - 2026-27 NBA Topps NOW, Card 157",
+              "url": "https://www.topps.com/products/stephen-curry-2026-27-nba-topps-now-r-card-157",
+              "why": "The 15th player in NBA history to reach 27,000 career points."
+            },
+            {
+              "name": "Cooper Flagg - 2026-27 NBA Topps NOW, Card 159",
+              "url": "https://www.topps.com/products/cooper-flagg-2026-27-nba-topps-now-r-card-159",
+              "why": "The youngest player in NBA history with a game of 35+ points and 15+ assists."
+            },
+            {
+              "name": "James Harden - 2026-27 NBA Topps NOW, Card 158",
+              "url": "https://www.topps.com/products/james-harden-2026-27-nba-topps-now-r-card-158",
+              "why": "Moves into the top 10 on the NBA's all-time assists list."
+            },
+            {
+              "name": "Jayson Tatum - 2026-27 NBA Topps NOW, Card 160",
+              "url": "https://www.topps.com/products/jayson-tatum-2026-27-nba-topps-now-r-card-160",
+              "why": "His clutch layup forces overtime as the Celtics win their 10th straight."
+            },
+            {
+              "name": "Aday Mara - 2026-27 NBA Topps NOW, Card 161",
+              "url": "https://www.topps.com/products/aday-mara-2026-27-nba-topps-now-r-card-161",
+              "why": "Rookie card. A career-high 25 points off the bench in a Thunder win."
+            }
+          ]
+        },
+        {
+          "heading": "NFL, available until Friday, Dec 25",
+          "cards": [
+            {
+              "name": "Tommy DeVito - 2026-27 NFL Topps NOW, Card 189",
+              "url": "https://www.topps.com/products/tommy-devito-2026-27-nfl-topps-now-r-card-189",
+              "why": "A late touchdown stuns the Chiefs at Arrowhead."
+            }
+          ]
+        },
+        {
+          "heading": "Premier League, available until Wednesday, Dec 30",
+          "cards": [
+            {
+              "name": "Cody Gakpo - 2026-27 Premier League Topps NOW, Card 95",
+              "url": "https://www.topps.com/products/cody-gakpo-2026-27-premier-league-topps-now-r-card-95",
+              "why": "Scores twice in Liverpool's win over Spurs."
+            },
+            {
+              "name": "Harvey Barnes - 2026-27 Premier League Topps NOW, Card 94",
+              "url": "https://www.topps.com/products/harvey-barnes-2026-27-premier-league-topps-now-r-card-94",
+              "why": "Scores twice in Newcastle's comeback win."
+            },
+            {
+              "name": "Liam Delap - 2026-27 Premier League Topps NOW, Card 97",
+              "url": "https://www.topps.com/products/liam-delap-2026-27-premier-league-topps-now-r-card-97",
+              "why": "A solo goal seals the win for Nottingham Forest."
+            },
+            {
+              "name": "Alysson - 2026-27 Premier League Topps NOW, Card 98",
+              "url": "https://www.topps.com/products/alysson-2026-27-premier-league-topps-now-r-card-98",
+              "why": "Rookie card. Scores twice for Aston Villa at Stamford Bridge."
+            }
+          ]
+        },
+        {
+          "heading": "Bundesliga, available until Monday, Dec 28",
+          "cards": [
+            {
+              "name": "Christopher Nkunku - 2026-27 Bundesliga Topps NOW, Card 74",
+              "url": "https://www.topps.com/products/christopher-nkunku-2026-27-bundesliga-topps-now-r-card-74",
+              "why": "Scores twice for RB Leipzig against Borussia Dortmund."
+            },
+            {
+              "name": "Afonso Moreira - 2026-27 Bundesliga Topps NOW, Card 75",
+              "url": "https://www.topps.com/products/afonso-moreira-2026-27-bundesliga-topps-now-r-card-75",
+              "why": "His two goals secure top spot for Bayer Leverkusen."
+            }
+          ]
+        },
+        {
+          "heading": "Women's Champions League, available until Monday, Dec 28",
+          "cards": [
+            {
+              "name": "Alessia Russo - 2026-27 UWCL Topps NOW, Card 14",
+              "url": "https://www.topps.com/products/alessia-russo-2026-27-uwcl-topps-now-r-card-14",
+              "why": "A hat-trick in Arsenal's 6-1 win."
+            },
+            {
+              "name": "Nelly Las - 2026-27 UWCL Topps NOW, Card 15",
+              "url": "https://www.topps.com/products/nelly-las-2026-27-uwcl-topps-now-r-card-15",
+              "why": "Rookie card. Chelsea's youngest ever Women's Champions League goalscorer."
+            }
+          ]
+        }
+      ]
     }
-   ]
-  },
-  {
-   "title": "$8.99: Big names",
-   "note": "Base card with a chance at numbered parallels (/50 down to a 1/1). Buying in bulk lowers the price per card.",
-   "groups": [
-    {
-     "heading": "NFL, available until Wednesday, Dec 23",
-     "cards": [
-      {
-       "name": "Josh Allen - 2026-27 NFL Topps NOW, Card 179",
-       "url": "https://www.topps.com/products/josh-allen-2026-27-nfl-topps-now-r-card-179",
-       "why": "Topps lists short prints for this one."
-      },
-      {
-       "name": "Jaxon Smith-Njigba - 2026-27 NFL Topps NOW, Card 177",
-       "url": "https://www.topps.com/products/jaxon-smith-njigba-2026-27-nfl-topps-now-r-card-177",
-       "why": ""
-      },
-      {
-       "name": "DJ Moore - 2026-27 NFL Topps NOW, Card 178",
-       "url": "https://www.topps.com/products/dj-moore-2026-27-nfl-topps-now-r-card-178",
-       "why": ""
-      }
-     ]
-    },
-    {
-     "heading": "NBA, available until Tuesday, Dec 22",
-     "cards": [
-      {
-       "name": "Cooper Flagg - 2026-27 NBA Topps NOW, Card 151",
-       "url": "https://www.topps.com/products/cooper-flagg-2026-27-nba-topps-now-r-card-151",
-       "why": "Topps lists short prints for this one."
-      }
-     ]
-    },
-    {
-     "heading": "Premier League, available until Tuesday, Dec 22",
-     "cards": [
-      {
-       "name": "Erling Haaland - 2026-27 Premier League Topps NOW, Card 89",
-       "url": "https://www.topps.com/products/erling-haaland-2026-27-premier-league-topps-now-r-card-89",
-       "why": "The fastest player ever to reach 125 Premier League goals."
-      },
-      {
-       "name": "Martin Ødegaard - 2026-27 Premier League Topps NOW, Card 92",
-       "url": "https://www.topps.com/products/martin-odegaard-2026-27-premier-league-topps-now-r-card-92",
-       "why": "A brace brings up his 50th goal for Arsenal."
-      },
-      {
-       "name": "Nicolas Jackson - 2026-27 Premier League Topps NOW, Card 91",
-       "url": "https://www.topps.com/products/nicolas-jackson-2026-27-premier-league-topps-now-r-card-91",
-       "why": "His first hat-trick for Aston Villa."
-      },
-      {
-       "name": "Jean-Philippe Mateta - 2026-27 Premier League Topps NOW, Card 93",
-       "url": "https://www.topps.com/products/jean-philippe-mateta-2026-27-premier-league-topps-now-r-card-93",
-       "why": "His brace seals Crystal Palace's win over Manchester United."
-      },
-      {
-       "name": "Matias Fernandez-Pardo - 2026-27 Premier League Topps NOW, Card 90",
-       "url": "https://www.topps.com/products/matias-fernandez-pardo-2026-27-premier-league-topps-now-r-card-90",
-       "why": "A quick-fire brace, his first goals for Newcastle."
-      }
-     ]
-    },
-    {
-     "heading": "Europa League, available until Wednesday, Dec 23",
-     "cards": [
-      {
-       "name": "Francesco Camarda - 2026-27 UEL Topps NOW, Card 15",
-       "url": "https://www.topps.com/products/francesco-camarda-2026-27-uel-topps-now-r-card-15",
-       "why": "The teenager scores his first goal for AC Milan."
-      },
-      {
-       "name": "Fisnik Asllani - 2026-27 UEL Topps NOW, Card 16",
-       "url": "https://www.topps.com/products/fisnik-asllani-2026-27-uel-topps-now-r-card-16",
-       "why": "A hat-trick in a 4-1 win."
-      }
-     ]
-    },
-    {
-     "heading": "Bundesliga, available until Monday, Dec 28",
-     "cards": [
-      {
-       "name": "Christopher Nkunku - 2026-27 Bundesliga Topps NOW, Card 74",
-       "url": "https://www.topps.com/products/christopher-nkunku-2026-27-bundesliga-topps-now-r-card-74",
-       "why": ""
-      }
-     ]
-    },
-    {
-     "heading": "Women's Champions League, available until Monday, Dec 28",
-     "cards": [
-      {
-       "name": "Alessia Russo - 2026-27 UWCL Topps NOW, Card 14",
-       "url": "https://www.topps.com/products/alessia-russo-2026-27-uwcl-topps-now-r-card-14",
-       "why": ""
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "title": "$19.99: Avengers: Doomsday pack",
-   "note": "Two cards per pack: an \"Assemble\" poster base card or parallel, plus a Team-Up poster insert, with a chance at short prints or a 1/1 autograph. Available until Wednesday, Dec 23. Ships in about 54–59 business days.",
-   "groups": [
-    {
-     "heading": "",
-     "cards": [
-      {
-       "name": "2026 Marvel Topps NOW Avengers: Doomsday Pack",
-       "url": "https://www.topps.com/products/2026-marvel-topps-now-r-avengers-doomsday-pack",
-       "why": "Released alongside Avengers: Doomsday, and only on sale for a week."
-      }
-     ]
-    }
-   ]
-  }
- ],
- "allUrl": "https://www.topps.com/collections/topps-now"
+  ],
+  "allUrl": "https://www.topps.com/collections/topps-now"
 }
