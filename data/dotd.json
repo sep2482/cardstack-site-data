@@ -1,17 +1,17 @@
 {
- "updated": "2026-12-23",
+ "updated": "2026-12-24",
  "marketplace": "eBay",
- "name": "MICHAEL JORDAN",
- "alt": "Michael Jordan 1990-91 Fleer #26 PSA 9",
- "sub": "1990-91 Fleer #26 · PSA 9",
+ "name": "VICTOR WEMBANYAMA",
+ "alt": "Victor Wembanyama 2023-24 Panini Prizm Rookie #136 Raw",
+ "sub": "2023-24 Panini Prizm Rookie #136 · Raw",
  "stats": [
-  {"label": "ASKING PRICE", "value": "$85", "red": true},
-  {"label": "MEDIAN SOLD", "value": "$91", "red": false},
-  {"label": "BELOW MEDIAN", "value": "6.3%", "red": true}
+  {"label": "ASKING PRICE", "value": "$82", "red": true},
+  {"label": "MEDIAN SOLD", "value": "$93", "red": false},
+  {"label": "BELOW MEDIAN", "value": "11.3%", "red": true}
  ],
- "sales": "Last 12 PSA 9 sales $71–$106 · Buy It Now or Best Offer.",
- "checked": "Checked December 23 · Price and availability may change.",
- "link": "https://www.ebay.com/itm/900191045842?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5339278725&customid=site-dotd&toolid=10001&mkevt=1",
- "image": "https://i.ebayimg.com/images/g/tBgAAeSwAzdrGXSU/s-l500.jpg",
+ "sales": "Last 10 raw sales $79–$131 · Buy It Now or Best Offer.",
+ "checked": "Checked December 24 · Price and availability may change.",
+ "link": "https://www.ebay.com/itm/307350745952?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5339278725&customid=site-dotd&toolid=10001&mkevt=1",
+ "image": "https://i.ebayimg.com/images/g/Y2AAAeSwVZ1rLMGG/s-l500.jpg",
  "cta": "View the deal on eBay"
 }
