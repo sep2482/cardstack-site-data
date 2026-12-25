@@ -1,17 +1,17 @@
 {
- "updated": "2026-12-24",
+ "updated": "2026-12-25",
  "marketplace": "eBay",
- "name": "VICTOR WEMBANYAMA",
- "alt": "Victor Wembanyama 2023-24 Panini Prizm Rookie #136 Raw",
- "sub": "2023-24 Panini Prizm Rookie #136 · Raw",
+ "name": "PATRICK MAHOMES",
+ "alt": "Patrick Mahomes II 2017 Panini Donruss Rated Rookie #327 Raw",
+ "sub": "2017 Panini Donruss Rated Rookie #327 · Raw",
  "stats": [
-  {"label": "ASKING PRICE", "value": "$82", "red": true},
-  {"label": "MEDIAN SOLD", "value": "$93", "red": false},
-  {"label": "BELOW MEDIAN", "value": "11.3%", "red": true}
+  {"label": "ASKING PRICE", "value": "$186", "red": true},
+  {"label": "MEDIAN SOLD", "value": "$202", "red": false},
+  {"label": "BELOW MEDIAN", "value": "8.1%", "red": true}
  ],
- "sales": "Last 10 raw sales $79–$131 · Buy It Now or Best Offer.",
- "checked": "Checked December 24 · Price and availability may change.",
- "link": "https://www.ebay.com/itm/307350745952?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5339278725&customid=site-dotd&toolid=10001&mkevt=1",
- "image": "https://i.ebayimg.com/images/g/Y2AAAeSwVZ1rLMGG/s-l500.jpg",
+ "sales": "Last 12 raw sales $129–$382 · Buy It Now or Best Offer.",
+ "checked": "Checked December 25 · Price and availability may change.",
+ "link": "https://www.ebay.com/itm/287812700678?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5339278725&customid=site-dotd&toolid=10001&mkevt=1",
+ "image": "https://i.ebayimg.com/images/g/L68AAeSwUK5rLIDQ/s-l500.jpg",
  "cta": "View the deal on eBay"
 }
