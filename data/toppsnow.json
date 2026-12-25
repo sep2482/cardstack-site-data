@@ -1,36 +1,15 @@
 {
-  "checked": "Thursday, December 24 at 4:18 PM ET",
+  "checked": "Friday, December 25 at 8:59 AM ET",
   "sections": [
     {
       "title": "$11.99: Chance at an autograph",
-      "note": "Each order gets the base card, with a chance at numbered parallels or an autograph. Any extra card replaces the base card, and autos aren't guaranteed.",
-      "groups": [
-        {
-          "heading": "Women's college basketball, available until Friday, Dec 25",
-          "cards": [
-            {
-              "name": "JuJu Watkins - 2026-27 Bowman U NOW Basketball, Card 45",
-              "url": "https://www.topps.com/products/juju-watkins-2026-27-bowman-u-now-r-basketball-card-45",
-              "why": "The fastest player in USC program history to reach 2,000 points."
-            }
-          ]
-        }
-      ]
+      "note": "No $11.99 cards with autographs or memorabilia are on sale right now. We'll add them here when they drop.",
+      "groups": []
     },
     {
       "title": "$8.99: Big names",
       "note": "Base card with a chance at numbered parallels, down to a 1/1. Buying in bulk lowers the price per card.",
       "groups": [
-        {
-          "heading": "NBA, available until Friday, Dec 25",
-          "cards": [
-            {
-              "name": "AJ Dybantsa - 2026-27 NBA Topps NOW, Card 156",
-              "url": "https://www.topps.com/products/aj-dybantsa-2026-27-nba-topps-now-r-card-156",
-              "why": "Rookie card. His third 20/5/5 game sets a Wizards record for a teenager."
-            }
-          ]
-        },
         {
           "heading": "NBA, available until Saturday, Dec 26",
           "cards": [
@@ -58,16 +37,6 @@
               "name": "Aday Mara - 2026-27 NBA Topps NOW, Card 161",
               "url": "https://www.topps.com/products/aday-mara-2026-27-nba-topps-now-r-card-161",
               "why": "Rookie card. A career-high 25 points off the bench in a Thunder win."
-            }
-          ]
-        },
-        {
-          "heading": "NFL, available until Friday, Dec 25",
-          "cards": [
-            {
-              "name": "Tommy DeVito - 2026-27 NFL Topps NOW, Card 189",
-              "url": "https://www.topps.com/products/tommy-devito-2026-27-nfl-topps-now-r-card-189",
-              "why": "A late touchdown stuns the Chiefs at Arrowhead."
             }
           ]
         },
