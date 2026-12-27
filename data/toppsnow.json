@@ -1,42 +1,73 @@
 {
-  "checked": "Friday, December 25 at 8:59 AM ET",
+  "checked": "Sunday, December 27 at 8:56 AM ET",
   "sections": [
     {
       "title": "$11.99: Chance at an autograph",
-      "note": "No new $11.99 cards with autographs or memorabilia right now. The last one comes off sale Friday, Dec 25. We'll add more here when they drop.",
-      "groups": []
+      "note": "Each order gets the base card, with a chance at numbered parallels or the one-of-one dual autograph (a redemption). Any extra card replaces the base card, and autos aren't guaranteed.",
+      "groups": [
+        {
+          "heading": "NBA, available until Monday, Dec 28",
+          "cards": [
+            {
+              "name": "LeBron James / Bronny James Jr. - 2026-27 NBA Topps NOW, Card 167",
+              "url": "https://www.topps.com/products/lebron-james-bronny-james-jr-2026-27-nba-topps-now-r-card-167",
+              "why": "The first father-son matchup in NBA and North American sports history."
+            }
+          ]
+        }
+      ]
     },
     {
       "title": "$8.99: Big names",
       "note": "Base card with a chance at numbered parallels, down to a 1/1. Buying in bulk lowers the price per card.",
       "groups": [
         {
-          "heading": "NBA, available until Saturday, Dec 26",
+          "heading": "NBA, available until Monday, Dec 28",
           "cards": [
             {
-              "name": "Stephen Curry - 2026-27 NBA Topps NOW, Card 157",
-              "url": "https://www.topps.com/products/stephen-curry-2026-27-nba-topps-now-r-card-157",
-              "why": "The 15th player in NBA history to reach 27,000 career points."
+              "name": "LeBron James - 2026-27 NBA Topps NOW, Card 166",
+              "url": "https://www.topps.com/products/lebron-james-2026-27-nba-topps-now-r-card-166",
+              "why": "24/12/6 and a win in his first return to L.A."
             },
             {
-              "name": "Cooper Flagg - 2026-27 NBA Topps NOW, Card 159",
-              "url": "https://www.topps.com/products/cooper-flagg-2026-27-nba-topps-now-r-card-159",
-              "why": "The youngest player in NBA history with a game of 35+ points and 15+ assists."
+              "name": "Victor Wembanyama - 2026-27 NBA Topps NOW, Card 165",
+              "url": "https://www.topps.com/products/victor-wembanyama-2026-27-nba-topps-now-r-card-165",
+              "why": "The youngest player ever with multiple 40-point Christmas games."
             },
             {
-              "name": "James Harden - 2026-27 NBA Topps NOW, Card 158",
-              "url": "https://www.topps.com/products/james-harden-2026-27-nba-topps-now-r-card-158",
-              "why": "Moves into the top 10 on the NBA's all-time assists list."
+              "name": "Shai Gilgeous-Alexander - 2026-27 NBA Topps NOW, Card 163",
+              "url": "https://www.topps.com/products/shai-gilgeous-alexander-2026-27-nba-topps-now-r-card-163",
+              "why": "Passes Kevin Durant for the most 30-point games in Thunder history."
             },
             {
-              "name": "Jayson Tatum - 2026-27 NBA Topps NOW, Card 160",
-              "url": "https://www.topps.com/products/jayson-tatum-2026-27-nba-topps-now-r-card-160",
-              "why": "His clutch layup forces overtime as the Celtics win their 10th straight."
+              "name": "Nikola Jokić - 2026-27 NBA Topps NOW, Card 164",
+              "url": "https://www.topps.com/products/nikola-jokic-2026-27-nba-topps-now-r-card-164",
+              "why": "The second player ever with back-to-back Christmas triple-doubles."
             },
             {
-              "name": "Aday Mara - 2026-27 NBA Topps NOW, Card 161",
-              "url": "https://www.topps.com/products/aday-mara-2026-27-nba-topps-now-r-card-161",
-              "why": "Rookie card. A career-high 25 points off the bench in a Thunder win."
+              "name": "Jayson Tatum - 2026-27 NBA Topps NOW, Card 162",
+              "url": "https://www.topps.com/products/jayson-tatum-2026-27-nba-topps-now-r-card-162",
+              "why": "30 points and 9 assists in the biggest Celtics Christmas win ever."
+            }
+          ]
+        },
+        {
+          "heading": "NFL, available until Tuesday, Dec 29",
+          "cards": [
+            {
+              "name": "DJ Moore / Josh Allen - 2026-27 NFL Topps NOW, Card 191",
+              "url": "https://www.topps.com/products/dj-moore-josh-allen-2026-27-nfl-topps-now-r-card-191",
+              "why": "A game-winning 46-yard touchdown pass on Christmas."
+            },
+            {
+              "name": "Jaxon Smith-Njigba - 2026-27 NFL Topps NOW, Card 192",
+              "url": "https://www.topps.com/products/jaxon-smith-njigba-2026-27-nfl-topps-now-r-card-192",
+              "why": "The first player with 1,700 yards and 10 touchdowns in back-to-back years."
+            },
+            {
+              "name": "D'Andre Swift - 2026-27 NFL Topps NOW, Card 190",
+              "url": "https://www.topps.com/products/d-andre-swift-2026-27-nfl-topps-now-r-card-190",
+              "why": "Ties the Bears' single-season rushing touchdown record."
             }
           ]
         },
