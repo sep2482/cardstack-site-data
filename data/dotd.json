@@ -1,17 +1,17 @@
 {
- "updated": "2026-12-26",
+ "updated": "2026-12-28",
  "marketplace": "eBay",
- "name": "JALEN HURTS",
- "alt": "Jalen Hurts 2020 Panini Prizm Rookie #343 PSA 10",
- "sub": "2020 Panini Prizm Rookie #343 · PSA 10",
+ "name": "JALEN BRUNSON",
+ "alt": "Jalen Brunson 2018-19 Panini Prizm Rookie #250 PSA 9",
+ "sub": "2018-19 Panini Prizm Rookie #250 · PSA 9",
  "stats": [
-  {"label": "ASKING PRICE", "value": "$47.04", "red": true},
-  {"label": "MEDIAN SOLD", "value": "$50", "red": false},
-  {"label": "BELOW MEDIAN", "value": "5.9%", "red": true}
+  {"label": "ASKING PRICE", "value": "$65", "red": true},
+  {"label": "MEDIAN SOLD", "value": "$71.30", "red": false},
+  {"label": "BELOW MEDIAN", "value": "8.8%", "red": true}
  ],
- "sales": "Last 12 PSA 10 sales $35–$99.99 (through Dec 22) · Price includes $7.05 shipping · Buy It Now.",
- "checked": "Checked December 26 · Price and availability may change.",
- "link": "https://www.ebay.com/itm/318902222012?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5339278725&customid=site-dotd&toolid=10001&mkevt=1",
- "image": "https://i.ebayimg.com/images/g/aEsAAeSwcY1qsgeM/s-l500.jpg",
+ "sales": "Last 12 PSA 9 sales $27.24–$80.99 (Dec 6–27) · Free shipping · Buy It Now or Best Offer.",
+ "checked": "Checked December 28 · Price and availability may change.",
+ "link": "https://www.ebay.com/itm/257912732963?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5339278725&customid=site-dotd&toolid=10001&mkevt=1",
+ "image": "https://i.ebayimg.com/images/g/EVYAAeSwyxBqOUeK/s-l500.jpg",
  "cta": "View the deal on eBay"
 }
