@@ -1,17 +1,17 @@
 {
- "updated": "2026-12-28",
+ "updated": "2026-12-30",
  "marketplace": "eBay",
- "name": "JALEN BRUNSON",
- "alt": "Jalen Brunson 2018-19 Panini Prizm Rookie #250 PSA 9",
- "sub": "2018-19 Panini Prizm Rookie #250 · PSA 9",
+ "name": "DOCTOR DOOM",
+ "alt": "1990 Marvel Universe Doctor Doom #60 PSA 8",
+ "sub": "1990 Marvel Universe #60 · PSA 8",
  "stats": [
-  {"label": "ASKING PRICE", "value": "$65", "red": true},
-  {"label": "MEDIAN SOLD", "value": "$71.30", "red": false},
-  {"label": "BELOW MEDIAN", "value": "8.8%", "red": true}
+  {"label": "ASKING PRICE", "value": "$96.63", "red": true},
+  {"label": "MEDIAN SOLD", "value": "$103.47", "red": false},
+  {"label": "BELOW MEDIAN", "value": "6.6%", "red": true}
  ],
- "sales": "Last 12 PSA 9 sales $27.24–$80.99 (Dec 6–27) · Free shipping · Buy It Now or Best Offer.",
- "checked": "Checked December 28 · Price and availability may change.",
- "link": "https://www.ebay.com/itm/257912732963?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5339278725&customid=site-dotd&toolid=10001&mkevt=1",
- "image": "https://i.ebayimg.com/images/g/AlgAAeSw1JtrK~xb/s-l500.jpg",
+ "sales": "Last 8 PSA 8 sales $68–$131 (Dec 3–28), Best Offer sales left out · $90 + $6.63 shipping · Buy It Now or Best Offer.",
+ "checked": "Checked December 30 · Price and availability may change.",
+ "link": "https://www.ebay.com/itm/206783899781?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5339278725&customid=site-dotd&toolid=10001&mkevt=1",
+ "image": "https://i.ebayimg.com/images/g/0o4AAeSwmUVrKc3A/s-l500.jpg",
  "cta": "View the deal on eBay"
 }

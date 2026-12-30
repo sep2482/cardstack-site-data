@@ -1,12 +1,112 @@
 {
-  "checked": "Sunday, December 27 at 8:56 AM ET",
+  "checked": "Wednesday, December 30 at 10:00 AM ET",
   "sections": [
     {
       "title": "$8.99: Big names",
       "note": "Base card with a chance at numbered parallels, down to a 1/1. Buying in bulk lowers the price per card.",
       "groups": [
         {
-          "heading": "Premier League, available until Wednesday, Dec 30",
+          "heading": "NFL, available until Friday, Jan 1",
+          "cards": [
+            {
+              "name": "Jahmyr Gibbs - 2026-27 NFL Topps NOW, Card 201",
+              "url": "https://www.topps.com/products/jahmyr-gibbs-2026-27-nfl-topps-now-r-card-201",
+              "why": "23 total touchdowns, the most in a single year since 2007."
+            },
+            {
+              "name": "Amon-Ra St. Brown - 2026-27 NFL Topps NOW, Card 200",
+              "url": "https://www.topps.com/products/amon-ra-st-brown-2026-27-nfl-topps-now-r-card-200",
+              "why": "The second NFL player with five straight 100-catch seasons."
+            }
+          ]
+        },
+        {
+          "heading": "NFL, available until Thursday, Dec 31",
+          "cards": [
+            {
+              "name": "Bryce Young - 2026-27 NFL Topps NOW, Card 199",
+              "url": "https://www.topps.com/products/bryce-young-2026-27-nfl-topps-now-r-card-199",
+              "why": "The third Panthers quarterback to reach 4,000 passing yards."
+            },
+            {
+              "name": "Cade Klubnik - 2026-27 NFL Topps NOW, Card 197",
+              "url": "https://www.topps.com/products/cade-klubnik-2026-27-nfl-topps-now-r-card-197",
+              "why": "Rookie card. Leads the first Jets shutout of the Patriots since 1993."
+            },
+            {
+              "name": "Drew Allar - 2026-27 NFL Topps NOW, Card 198",
+              "url": "https://www.topps.com/products/drew-allar-2026-27-nfl-topps-now-r-card-198",
+              "why": "Rookie card. First career rushing touchdown in his NFL debut."
+            },
+            {
+              "name": "Ja'Kobi Lane - 2026-27 NFL Topps NOW, Card 195",
+              "url": "https://www.topps.com/products/ja-kobi-lane-2026-27-nfl-topps-now-r-card-195",
+              "why": "Rookie card. A one-handed catch on 3rd-and-17 sets up an overtime win."
+            },
+            {
+              "name": "Braelon Allen / Garrett Wilson - 2026-27 NFL Topps NOW, Card 196",
+              "url": "https://www.topps.com/products/braelon-allen-garrett-wilson-2026-27-nfl-topps-now-r-card-196",
+              "why": "The Jets' running back and receiver share one card."
+            }
+          ]
+        },
+        {
+          "heading": "NBA, available until Thursday, Dec 31",
+          "cards": [
+            {
+              "name": "Payton Pritchard - 2026-27 NBA Topps NOW, Card 174",
+              "url": "https://www.topps.com/products/payton-pritchard-2026-27-nba-topps-now-r-card-174",
+              "why": "Passes Walker for the fourth-most threes in Celtics history."
+            }
+          ]
+        },
+        {
+          "heading": "NFL, ends today (Wednesday, Dec 30) at about 2:15 PM ET",
+          "cards": [
+            {
+              "name": "Joe Burrow - 2026-27 NFL Topps NOW, Card 193",
+              "url": "https://www.topps.com/products/joe-burrow-2026-27-nfl-topps-now-r-card-193",
+              "why": "Four passing touchdowns in a Bengals win."
+            },
+            {
+              "name": "Jayden Daniels - 2026-27 NFL Topps NOW, Card 194",
+              "url": "https://www.topps.com/products/jayden-daniels-2026-27-nfl-topps-now-r-card-194",
+              "why": "A game-winning touchdown pass caps a road comeback."
+            }
+          ]
+        },
+        {
+          "heading": "NBA, ends today (Wednesday, Dec 30) at about 2:30 PM ET",
+          "cards": [
+            {
+              "name": "Karl-Anthony Towns - 2026-27 NBA Topps NOW, Card 169",
+              "url": "https://www.topps.com/products/karl-anthony-towns-2026-27-nba-topps-now-r-card-169",
+              "why": "30th straight double-double, passing Kareem's mark."
+            },
+            {
+              "name": "Tyrese Maxey - 2026-27 NBA Topps NOW, Card 172",
+              "url": "https://www.topps.com/products/tyrese-maxey-2026-27-nba-topps-now-r-card-172",
+              "why": "Passes a 76ers franchise record held by Allen Iverson."
+            },
+            {
+              "name": "Austin Reaves - 2026-27 NBA Topps NOW, Card 173",
+              "url": "https://www.topps.com/products/austin-reaves-2026-27-nba-topps-now-r-card-173",
+              "why": "A 40-point game that passes Wilt on his bobblehead night."
+            },
+            {
+              "name": "Darius Acuff Jr. - 2026-27 NBA Topps NOW, Card 170",
+              "url": "https://www.topps.com/products/darius-acuff-jr-2026-27-nba-topps-now-r-card-170",
+              "why": "Rookie card. A 30-point game sets a Kings rookie record."
+            },
+            {
+              "name": "Yaxel Lendeborg - 2026-27 NBA Topps NOW, Card 171",
+              "url": "https://www.topps.com/products/yaxel-lendeborg-2026-27-nba-topps-now-r-card-171",
+              "why": "Rookie card. Late-game heroics seal a Warriors win."
+            }
+          ]
+        },
+        {
+          "heading": "Premier League, ends today (Wednesday, Dec 30) at about 11 AM ET",
           "cards": [
             {
               "name": "Cody Gakpo - 2026-27 Premier League Topps NOW, Card 95",
@@ -27,6 +127,11 @@
               "name": "Alysson - 2026-27 Premier League Topps NOW, Card 98",
               "url": "https://www.topps.com/products/alysson-2026-27-premier-league-topps-now-r-card-98",
               "why": "Rookie card. Scores twice for Aston Villa at Stamford Bridge."
+            },
+            {
+              "name": "Diego Gómez - 2026-27 Premier League Topps NOW, Card 96",
+              "url": "https://www.topps.com/products/diego-gomez-2026-27-premier-league-topps-now-r-card-96",
+              "why": "A stunning volley in Brighton's rout."
             }
           ]
         }
