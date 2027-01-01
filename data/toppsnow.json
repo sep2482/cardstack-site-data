@@ -1,22 +1,94 @@
 {
-  "checked": "Wednesday, December 30 at 10:00 AM ET",
+  "checked": "Friday, January 1 at 9:45 AM ET",
   "sections": [
+    {
+      "title": "$11.99: Chance at an autograph",
+      "note": "Base card with a chance at an autograph numbered to /10 or lower, or a numbered parallel. An autograph is a chance, not a guarantee.",
+      "groups": [
+        {
+          "heading": "College football, available until Sunday, Jan 3",
+          "cards": [
+            {
+              "name": "Devon Dampier - 2026-27 Bowman U NOW Football, Card 66",
+              "url": "https://www.topps.com/products/devon-dampier-2026-27-bowman-u-now-r-football-card-66",
+              "why": "Three second-half touchdowns deliver Utah's first College Football Playoff win."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "$34.99: Pro Bowl Pack",
+      "note": "10 base cards plus one parallel or autograph in every pack. Autographs are numbered to /10 or lower and are not guaranteed.",
+      "groups": [
+        {
+          "heading": "NFL, available until Wednesday, Jan 6",
+          "cards": [
+            {
+              "name": "2026 Pro Bowl Pack - NFL Topps NOW",
+              "url": "https://www.topps.com/products/2026-pro-bowl-pack-nfl-topps-now-r",
+              "why": "An 88-card set covering every 2026 Pro Bowler."
+            }
+          ]
+        }
+      ]
+    },
     {
       "title": "$8.99: Big names",
       "note": "Base card with a chance at numbered parallels, down to a 1/1. Buying in bulk lowers the price per card.",
       "groups": [
         {
-          "heading": "NFL, available until Friday, Jan 1",
+          "heading": "NBA, available until Saturday, Jan 2",
           "cards": [
             {
-              "name": "Jahmyr Gibbs - 2026-27 NFL Topps NOW, Card 201",
-              "url": "https://www.topps.com/products/jahmyr-gibbs-2026-27-nfl-topps-now-r-card-201",
-              "why": "23 total touchdowns, the most in a single year since 2007."
+              "name": "Boston Celtics - 2026-27 NBA Topps NOW, Card 177",
+              "url": "https://www.topps.com/products/boston-celtics-2026-27-nba-topps-now-r-card-177",
+              "why": "A perfect 13-0 to wrap up December, the first since 1959."
+            }
+          ]
+        },
+        {
+          "heading": "Premier League, available until Thursday, Jan 7",
+          "cards": [
+            {
+              "name": "Morgan Rogers - 2026-27 Premier League Topps NOW, Card 104",
+              "url": "https://www.topps.com/products/morgan-rogers-2026-27-premier-league-topps-now-r-card-104",
+              "why": "A stunning strike in an emphatic Chelsea win."
             },
             {
-              "name": "Amon-Ra St. Brown - 2026-27 NFL Topps NOW, Card 200",
-              "url": "https://www.topps.com/products/amon-ra-st-brown-2026-27-nfl-topps-now-r-card-200",
-              "why": "The second NFL player with five straight 100-catch seasons."
+              "name": "Trey Nyoni - 2026-27 Premier League Topps NOW, Card 105",
+              "url": "https://www.topps.com/products/trey-nyoni-2026-27-premier-league-topps-now-r-card-105",
+              "why": "The Liverpool teenager's first Premier League goal."
+            },
+            {
+              "name": "Lewis Koumas - 2026-27 Premier League Topps NOW, Card 106",
+              "url": "https://www.topps.com/products/lewis-koumas-2026-27-premier-league-topps-now-r-card-106",
+              "why": "His first Premier League goal, for Liverpool."
+            }
+          ]
+        },
+        {
+          "heading": "Premier League, available until Wednesday, Jan 6",
+          "cards": [
+            {
+              "name": "João Pedro - 2026-27 Premier League Topps NOW, Card 101",
+              "url": "https://www.topps.com/products/joao-pedro-2026-27-premier-league-topps-now-r-card-101",
+              "why": "Club record: the first Chelsea player to score two away hat-tricks."
+            },
+            {
+              "name": "Marcus Rashford - 2026-27 Premier League Topps NOW, Card 102",
+              "url": "https://www.topps.com/products/marcus-rashford-2026-27-premier-league-topps-now-r-card-102",
+              "why": "A spectacular strike secures three points for Manchester United."
+            },
+            {
+              "name": "Anton Stach - 2026-27 Premier League Topps NOW, Card 103",
+              "url": "https://www.topps.com/products/anton-stach-2026-27-premier-league-topps-now-r-card-103",
+              "why": "Fires Leeds to a five-star victory."
+            },
+            {
+              "name": "Noah Sadiki - 2026-27 Premier League Topps NOW, Card 100",
+              "url": "https://www.topps.com/products/noah-sadiki-2026-27-premier-league-topps-now-r-card-100",
+              "why": "Lights up Boxing Day with a stunning goal for Sunderland."
             }
           ]
         }
