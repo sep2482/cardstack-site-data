@@ -1,17 +1,17 @@
 {
- "updated": "2026-12-31",
+ "updated": "2027-01-02",
  "marketplace": "eBay",
- "name": "WEMBANYAMA",
- "alt": "Victor Wembanyama 2023-24 Panini Prizm Rookie #136 base, raw",
- "sub": "2023-24 Panini Prizm Rookie #136 · Raw",
+ "name": "JOSH ALLEN",
+ "alt": "Josh Allen 2018 Panini Prizm Rookie #205 base, raw",
+ "sub": "2018 Panini Prizm Rookie #205 · Raw",
  "stats": [
-  {"label": "ASKING PRICE", "value": "$86.12", "red": true},
-  {"label": "MEDIAN SOLD", "value": "$96.08", "red": false},
-  {"label": "BELOW MEDIAN", "value": "10.4%", "red": true}
+  {"label": "ASKING PRICE", "value": "$155.98", "red": true},
+  {"label": "MEDIAN SOLD", "value": "$176.49", "red": false},
+  {"label": "BELOW MEDIAN", "value": "11.6%", "red": true}
  ],
- "sales": "Last 12 raw sales $81.99–$132.90, Best Offer sales left out · $79.99 + $6.13 shipping · Buy It Now.",
- "checked": "Checked December 31 · Price and availability may change.",
- "link": "https://www.ebay.com/itm/860280058355?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5339278725&customid=site-dotd&toolid=10001&mkevt=1",
- "image": "https://i.ebayimg.com/images/g/DzAAAeSwlhlrNhNP/s-l500.jpg",
+ "sales": "Last 12 raw sales $81.94–$195.03, Best Offer sales left out · $149.99 + $5.99 shipping · Buy It Now.",
+ "checked": "Checked January 2 · Price and availability may change.",
+ "link": "https://www.ebay.com/itm/820554034410?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5339278725&customid=site-dotd&toolid=10001&mkevt=1",
+ "image": "https://i.ebayimg.com/images/g/V3kAAeSwL8prOIwJ/s-l500.jpg",
  "cta": "View the deal on eBay"
 }
