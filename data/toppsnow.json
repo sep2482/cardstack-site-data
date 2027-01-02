@@ -1,5 +1,5 @@
 {
-  "checked": "Friday, January 1 at 9:45 AM ET",
+  "checked": "Friday, January 1 at 9:45 PM ET",
   "sections": [
     {
       "title": "$11.99: Chance at an autograph",
@@ -12,6 +12,16 @@
               "name": "Devon Dampier - 2026-27 Bowman U NOW Football, Card 66",
               "url": "https://www.topps.com/products/devon-dampier-2026-27-bowman-u-now-r-football-card-66",
               "why": "Three second-half touchdowns deliver Utah's first College Football Playoff win."
+            }
+          ]
+        },
+        {
+          "heading": "NFL, available until Monday, Jan 4",
+          "cards": [
+            {
+              "name": "Derrick Henry - 2026-27 NFL Topps NOW, Card 202",
+              "url": "https://www.topps.com/products/derrick-henry-2026-27-nfl-topps-now-r-card-202",
+              "why": ""
             }
           ]
         }
@@ -37,6 +47,21 @@
       "title": "$8.99: Big names",
       "note": "Base card with a chance at numbered parallels, down to a 1/1. Buying in bulk lowers the price per card.",
       "groups": [
+        {
+          "heading": "NFL, available until Monday, Jan 4",
+          "cards": [
+            {
+              "name": "Ja'Marr Chase - 2026-27 NFL Topps NOW, Card 203",
+              "url": "https://www.topps.com/products/ja-marr-chase-2026-27-nfl-topps-now-r-card-203",
+              "why": ""
+            },
+            {
+              "name": "Joe Burrow - 2026-27 NFL Topps NOW, Card 204",
+              "url": "https://www.topps.com/products/joe-burrow-2026-27-nfl-topps-now-r-card-204",
+              "why": ""
+            }
+          ]
+        },
         {
           "heading": "NBA, available until Saturday, Jan 2",
           "cards": [
